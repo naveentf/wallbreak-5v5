@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wallbreak 5v5</title>
+<meta name="claude:search" content="Wallbreak is a 5v5 tactical first-person shooter played in the browser. Attackers plant a bomb, defenders board up doors and strengthen walls, and almost every wall, floor and piece of furniture can be broken. Two maps, Parliament and Coimbatore Junction, with bots filling empty places and online rooms joined by a code.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e2401b'/%3E%3Cpath d='M4 9h10v6H4zM17 9h11v6H17zM4 18h6v6H4zM21 18h7v6h-7z' fill='%23f4f1ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Saira+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="scope" hidden><i></i><b></b></div><div id="white"></div><div id="red"></div><div id="droneFx" hidden></div>
+
+<div id="hud" hidden>
+  <div id="top"><div class="side" id="sideA"></div><div id="clock"><b id="time">0:30</b><span id="phase"></span></div><div class="side" id="sideB"></div></div>
+  <div id="feed"></div><div id="marks"></div><div id="hurt"></div>
+  <div id="cross"><i></i><i></i><i></i><i></i></div><div id="hit"></div>
+  <div id="prompt" hidden><kbd>F</kbd><span></span></div><div id="prog" hidden><span></span><div><i></i></div></div>
+  <div id="banner" hidden><b></b><span></span></div><div id="toast"></div><div id="spec" hidden></div>
+  <div id="place"></div>
+  <div id="kit"><div id="hp"><b>100</b><div><i></i></div></div><div id="gear"></div><div id="ammo"><b>30</b><span>120</span><em>Rifle</em></div></div>
+</div>
+<div id="board" hidden></div>
+
+<main id="home" class="panel">
+  <h1>Wallbreak</h1>
+  <p class="lead">Five against five. Plant the bomb or stop it. If there's a wall in the way, take the wall out.</p>
+  <div class="row"><label for="name">Your name</label><input id="name" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Player"></div>
+  <fieldset><legend>Map</legend><div id="maps" class="opts"></div></fieldset>
+  <fieldset><legend>Main gun</legend><div id="weps" class="opts small"></div><p class="note" id="wepNote"></p></fieldset>
+  <fieldset><legend>Throwable</legend><div id="gads" class="opts small"></div></fieldset>
+  <fieldset><legend>Bots</legend><div id="diffs" class="opts small"></div></fieldset>
+  <div class="go"><button id="solo" class="main">Play with bots</button><button id="hostB">Open a room for friends</button></div>
+  <form id="joinF"><label for="code">Have a code?</label><input id="code" maxlength="5" autocomplete="off" spellcheck="false" placeholder="ABCDE"><button>Join</button></form>
+  <p id="err" role="alert"></p>
+  <div class="links"><button id="helpB" class="text">Controls</button><button id="setB" class="text">Settings</button></div>
+</main>
+
+<section id="lobby" class="panel" hidden>
+  <h2>Room <span id="roomCode"></span></h2><p id="lobbyNote" class="lead"></p>
+  <div class="go"><button id="copy">Copy code</button><button id="copyL">Copy invite link</button></div>
+  <div class="teams"><div><h3>Team A</h3><ul id="tA"></ul><button id="jA">Join team A</button></div><div><h3>Team B</h3><ul id="tB"></ul><button id="jB">Join team B</button></div></div>
+  <p class="note" id="lobbyMap"></p>
+  <div class="go"><button id="start" class="main">Start match</button><button id="leave">Leave</button></div>
+</section>
+
+<section id="pause" class="panel" hidden>
+  <h2 id="pTitle">Paused</h2><p class="lead" id="pNote"></p>
+  <div class="go"><button id="resume" class="main">Back to the match</button><button id="quit">Leave match</button></div>
+  <fieldset><legend>Main gun, from next round</legend><div id="weps2" class="opts small"></div></fieldset>
+  <fieldset><legend>Throwable, from next round</legend><div id="gads2" class="opts small"></div></fieldset>
+  <div class="links"><button id="helpB2" class="text">Controls</button><button id="setB2" class="text">Settings</button></div>
+</section>
+
+<section id="help" class="panel" hidden><h2>Controls</h2><dl id="keys"></dl>
+  <h3>How a round works</h3><p>Everyone has one life per round. Defenders get 30 seconds to board up doorways and strengthen walls while attackers scout with a drone. Then attackers have 3 minutes to plant the bomb in site A or B, or eliminate the defenders. A planted bomb goes off after 45 seconds unless it is defused. First team to 4 rounds wins, and sides switch every 3 rounds.</p>
+  <div class="go"><button class="main back">Done</button></div></section>
+<section id="settings" class="panel" hidden><h2>Settings</h2>
+  <div class="row"><label for="sSens">Mouse sensitivity</label><input id="sSens" type="range" min=".2" max="3" step=".05"><output></output></div>
+  <div class="row"><label for="sFov">Field of view</label><input id="sFov" type="range" min="60" max="100" step="1"><output></output></div>
+  <div class="row"><label for="sVol">Volume</label><input id="sVol" type="range" min="0" max="1" step=".05"><output></output></div>
+  <div class="row"><label for="sQ">Graphics</label><select id="sQ"><option value="auto">Adjust automatically</option><option value="high">High</option><option value="low">Low, for older laptops</option></select></div>
+  <div class="row"><label for="sAds">Right click toggles aiming</label><input id="sAds" type="checkbox"></div>
+  <div class="go"><button class="main back">Done</button></div></section>
+<section id="end" class="panel" hidden><h2 id="eTitle"></h2><p class="lead" id="eScore"></p><div id="eBoard"></div><div class="go"><button id="again" class="main">Continue</button></div></section>
+<div id="load"><b id="loadT">Wallbreak</b><div><i id="loadB"></i></div></div>
+
+<script src="js/three.min.js"></script><script src="js/peerjs.min.js"></script>
+<script src="js/tex.js"></script><script src="js/world.js"></script><script src="js/props.js"></script><script src="js/maps.js"></script><script src="js/engine.js"></script><script src="js/models.js"></script><script src="js/net.js"></script><script src="js/game.js"></script><script src="js/player.js"></script><script src="js/bots.js"></script><script src="js/ui.js"></script><script src="js/main.js"></script>
+</body>
+</html>

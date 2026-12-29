@@ -1,0 +1,35 @@
+# Wallbreak 5v5
+
+A round-based tactical shooter for the browser. Attackers plant a bomb, defenders stop them, and walls, floors and furniture break.
+
+- **Maps:** Parliament (New Delhi) and Coimbatore Junction. The outsides echo the real places. The room layouts are invented. A third map is planned from photos.
+- **Players:** up to 10. Bots fill every empty place.
+- **Online:** one player opens a room and shares the 5-character code. That player's browser runs the match, so they need to keep the page open.
+
+## Run it
+
+There is nothing to build. Serve the folder and open it in Chrome or Edge:
+
+    npx http-server .
+
+To put it online with GitHub Pages, use Settings > Pages > Deploy from a branch > `main` / root.
+
+## How online play works
+
+PeerJS (its free public service) introduces the browsers, then they talk directly over WebRTC. Some office, college and mobile networks block direct connections.
+The host decides rounds, damage and breakage. Each player's own browser reports their movement and hits, so this suits games between friends, not strangers.
+
+## Files
+
+| File | What it holds |
+| --- | --- |
+| `js/world.js` | Rooms, breakable pieces, collision, pathfinding, baked light |
+| `js/maps.js`, `js/props.js` | Map layouts, scenery and furniture |
+| `js/game.js` | Weapons, rules, damage and events |
+| `js/player.js`, `js/bots.js` | The local player and the computer players |
+| `js/net.js` | Online rooms |
+| `js/engine.js`, `js/tex.js`, `js/models.js` | Drawing, textures, models and sound |
+| `js/ui.js`, `js/main.js` | Menus, display and the frame loop |
+| `test/` | Browser tests, run with Playwright against a local server on port 8123 |
+
+Uses [three.js](https://threejs.org) r160 and [PeerJS](https://peerjs.com) 1.5.4, both MIT licensed.
