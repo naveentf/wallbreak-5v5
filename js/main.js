@@ -1,7 +1,7 @@
 // Start-up and the frame loop.
 (async () => {
   const bar = v => $('loadB').style.width = v * 100 + '%'; try { Engine.init($('view')); } catch (e) { $('loadT').textContent = 'This browser cannot show 3D graphics'; $('loadT').style.fontSize = '32px'; return; }
-  await makeTextures(v => bar(v * .8)); Models.init(); Player.init(); UI.init(); await new Promise(r => setTimeout(r)); UI.preview(); bar(1); UI.show('home'); $('load').classList.add('off');
+  await makeTextures(v => bar(v * .8)); Models.init(); Player.init(); Touch.init(); UI.init(); await new Promise(r => setTimeout(r)); UI.preview(); bar(1); UI.show('home'); $('load').classList.add('off');
   let last = performance.now(), drawn = last, orbit = 0; const STEP = 1 / 30;
   const sim = dt => { let n = 0; while (dt > 0 && n++ < 8) { const s = Math.min(dt, STEP); G.tick(s); dt -= s; } };
   const frame = now => {

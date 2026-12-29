@@ -26,6 +26,7 @@ The host decides rounds, damage and breakage. Each player's own browser reports 
 | `js/world.js` | Rooms, breakable pieces, collision, pathfinding, baked light |
 | `js/maps.js`, `js/props.js` | Map layouts, scenery and furniture |
 | `js/game.js` | Weapons, rules, damage and events |
+| `js/touch.js` | on-screen controls for phones and tablets |
 | `js/player.js`, `js/bots.js` | The local player and the computer players |
 | `js/net.js` | Online rooms |
 | `js/engine.js`, `js/tex.js`, `js/models.js` | Drawing, textures, models and sound |

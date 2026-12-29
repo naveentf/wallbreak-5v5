@@ -23,7 +23,7 @@ class Actor {
 }
 const G = window.G = {
   phase: 'menu', timer: 0, round: 0, score: [0, 0], atkTeam: 0, site: 0, actors: [], world: null, bomb: { st: 'none' }, nades: new Map(), charges: new Map(), smokes: [], queue: [], reqs: [], uid: 1, time: 0, keys: {}, me: null, map: null, diff: 'normal', marks: [], noises: [], located: false,
-  set: { sens: 1, fov: 78, vol: .7, q: 'auto', adsToggle: false, name: '' },
+  set: { sens: 1, fov: 78, vol: .7, q: 'auto', adsToggle: false, move: 'wasd', name: '' },
   get host() { return Net.mode !== 'client'; },
   // ---- events: decided by the host, applied everywhere
   ev(t, d) { if (Net.mode === 'host') this.queue.push([t, d]); EV[t](d); },

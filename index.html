@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>Wallbreak 5v5</title>
 <meta name="claude:search" content="Wallbreak is a 5v5 tactical first-person shooter played in the browser. Attackers plant a bomb, defenders board up doors and strengthen walls, and almost every wall, floor and piece of furniture can be broken. Two maps, Parliament and Coimbatore Junction, with bots filling empty places and online rooms joined by a code.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e2401b'/%3E%3Cpath d='M4 9h10v6H4zM17 9h11v6H17zM4 18h6v6H4zM21 18h7v6h-7z' fill='%23f4f1ea'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Saira+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/game.css?v=3">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -23,6 +23,8 @@
   <div id="place"></div>
   <div id="kit"><div id="hp"><b>100</b><div><i></i></div></div><div id="gear"></div><div id="ammo"><b>30</b><span>120</span><em>Rifle</em></div></div>
 </div>
+<div id="touch"><div id="stick"><i></i></div></div>
+<div id="turn"><b>Turn your phone sideways</b><p>If the picture does not turn, switch off rotation lock.</p><button id="upright">Play upright anyway</button></div>
 <div id="board" hidden></div>
 
 <main id="home" class="panel">
@@ -59,7 +61,8 @@
   <h3>How a round works</h3><p>Everyone has one life per round. Defenders get 30 seconds to board up doorways and strengthen walls while attackers scout with a drone. Then attackers have 3 minutes to plant the bomb in site A or B, or eliminate the defenders. A planted bomb goes off after 45 seconds unless it is defused. First team to 4 rounds wins, and sides switch every 3 rounds.</p>
   <div class="go"><button class="main back">Done</button></div></section>
 <section id="settings" class="panel" hidden><h2>Settings</h2>
-  <div class="row"><label for="sSens">Mouse sensitivity</label><input id="sSens" type="range" min=".2" max="3" step=".05"><output></output></div>
+  <div class="row"><label for="sMove">Movement keys</label><select id="sMove"><option value="wasd">W A S D</option><option value="arrows">Arrow keys</option></select></div>
+  <div class="row"><label for="sSens">Look sensitivity</label><input id="sSens" type="range" min=".2" max="3" step=".05"><output></output></div>
   <div class="row"><label for="sFov">Field of view</label><input id="sFov" type="range" min="60" max="100" step="1"><output></output></div>
   <div class="row"><label for="sVol">Volume</label><input id="sVol" type="range" min="0" max="1" step=".05"><output></output></div>
   <div class="row"><label for="sQ">Graphics</label><select id="sQ"><option value="auto">Adjust automatically</option><option value="high">High</option><option value="low">Low, for older laptops</option></select></div>
@@ -69,6 +72,6 @@
 <div id="load"><b id="loadT">Wallbreak</b><div><i id="loadB"></i></div></div>
 
 <script src="js/three.min.js"></script><script src="js/peerjs.min.js"></script>
-<script src="js/tex.js"></script><script src="js/world.js"></script><script src="js/props.js"></script><script src="js/maps.js"></script><script src="js/engine.js?v=2"></script><script src="js/models.js"></script><script src="js/net.js"></script><script src="js/game.js"></script><script src="js/player.js"></script><script src="js/bots.js"></script><script src="js/ui.js"></script><script src="js/main.js?v=2"></script>
+<script src="js/tex.js?v=3"></script><script src="js/world.js?v=3"></script><script src="js/props.js?v=3"></script><script src="js/maps.js?v=3"></script><script src="js/engine.js?v=3"></script><script src="js/models.js?v=3"></script><script src="js/net.js?v=3"></script><script src="js/game.js?v=3"></script><script src="js/touch.js?v=3"></script><script src="js/player.js?v=3"></script><script src="js/bots.js?v=3"></script><script src="js/ui.js?v=3"></script><script src="js/main.js?v=3"></script>
 </body>
 </html>
