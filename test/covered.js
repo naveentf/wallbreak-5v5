@@ -1,0 +1,10 @@
+// The host's window is covered: it reports "visible" but draws once a second. The match must keep real time for friends.
+const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-features=WebRtcHideLocalIpsWithMdns'] });
+  const mk = async () => { const p = await (await b.newContext({ viewport: { width: 420, height: 260 } })).newPage(); p.on('pageerror', e => console.log('ERR', e.message)); await p.addInitScript(() => { localStorage.setItem('wb-set', JSON.stringify({ q: 'low' })); const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = f => window.slow ? setTimeout(() => raf(f), 1000) : raf(f); }); await p.goto('http://localhost:8123/index.html?peer=localhost:9000'); await p.waitForFunction('window.ready', null, { timeout: 60000 }); await p.evaluate(() => { UI.lock = () => { UI.show('hud'); Player.noLock = true; }; }); return p; };
+  const h = await mk(), c = await mk(); await h.click('#hostB'); await h.waitForFunction(() => Net.roomCode && !$('lobby').hidden); await c.fill('#code', await h.evaluate('Net.roomCode')); await c.click('#joinF button'); await h.waitForFunction(() => UI.lobbyState.players.length > 1); await h.click('#start'); await c.waitForFunction(() => G.me && G.phase === 'prep');
+  await h.evaluate(() => { window.slow = true; }); await h.waitForTimeout(2500);
+  const read = () => Promise.all([h.evaluate(() => [G.timer, document.hidden, performance.now()]), c.evaluate('G.timer')]); const a = await read(); await h.waitForTimeout(10000); const z = await read();
+  const real = (z[0][2] - a[0][2]) / 1000, host = a[0][0] - z[0][0], friend = a[1] - z[1]; console.log('real', real.toFixed(1), 's, host clock', host.toFixed(1), 's, friend clock', friend.toFixed(1), 's, hidden', z[0][1]); console.log(Math.abs(host - real) < 1.5 ? 'ok' : 'FAIL'); await b.close();
+})().catch(e => { console.log('FAIL', e.message); process.exit(1); });
