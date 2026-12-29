@@ -30,6 +30,7 @@ The host decides rounds, damage and breakage. Each player's own browser reports 
 | `js/touch.js` | on-screen controls for phones and tablets |
 | `js/player.js`, `js/bots.js` | The local player and the computer players |
 | `js/net.js` | Online rooms |
+| `js/relay.js` | Backup route for rooms, through a free public MQTT service, encrypted with a key made from the room code |
 | `js/engine.js`, `js/tex.js`, `js/models.js` | Drawing, textures, models and sound |
 | `js/ui.js`, `js/main.js` | Menus, display and the frame loop |
 | `test/` | Browser tests, run with Playwright against a local server on port 8123 |
