@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e2401b'/%3E%3Cpath d='M4 9h10v6H4zM17 9h11v6H17zM4 18h6v6H4zM21 18h7v6h-7z' fill='%23f4f1ea'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Saira+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/game.css?v=5">
+<link rel="stylesheet" href="css/game.css?v=6">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -47,7 +47,8 @@
   <h2>Room <span id="roomCode"></span></h2><p id="lobbyNote" class="lead"></p>
   <div class="go"><button id="copy">Copy code</button><button id="copyL">Copy invite link</button></div>
   <div class="teams"><div><h3>Team A</h3><ul id="tA"></ul><button id="jA">Join team A</button></div><div><h3>Team B</h3><ul id="tB"></ul><button id="jB">Join team B</button></div></div>
-  <p class="note" id="lobbyMap"></p>
+  <div class="go"><button id="bots"></button></div>
+  <p class="note" id="lobbyMap"></p><p class="note" id="need" hidden>Each team needs at least one player or bot. Move a player or add a bot to start.</p>
   <div class="go"><button id="start" class="main">Start match</button><button id="leave">Leave</button></div>
 </section>
 
@@ -75,6 +76,6 @@
 <div id="load"><b id="loadT">Wallbreak</b><div><i id="loadB"></i></div></div>
 
 <script src="js/three.min.js"></script><script src="js/peerjs.min.js"></script>
-<script src="js/tex.js?v=5"></script><script src="js/world.js?v=5"></script><script src="js/props.js?v=5"></script><script src="js/maps.js?v=5"></script><script src="js/engine.js?v=5"></script><script src="js/models.js?v=5"></script><script src="js/relay.js?v=5"></script><script src="js/net.js?v=5"></script><script src="js/game.js?v=5"></script><script src="js/touch.js?v=5"></script><script src="js/player.js?v=5"></script><script src="js/bots.js?v=5"></script><script src="js/ui.js?v=5"></script><script src="js/main.js?v=5"></script>
+<script src="js/tex.js?v=6"></script><script src="js/world.js?v=6"></script><script src="js/props.js?v=6"></script><script src="js/maps.js?v=6"></script><script src="js/engine.js?v=6"></script><script src="js/models.js?v=6"></script><script src="js/relay.js?v=6"></script><script src="js/net.js?v=6"></script><script src="js/game.js?v=6"></script><script src="js/touch.js?v=6"></script><script src="js/player.js?v=6"></script><script src="js/bots.js?v=6"></script><script src="js/ui.js?v=6"></script><script src="js/main.js?v=6"></script>
 </body>
 </html>
