@@ -2,7 +2,8 @@
 
 A round-based tactical shooter for the browser. Attackers plant a bomb, defenders stop them, and walls, floors and furniture break.
 
-- **Maps:** Parliament (New Delhi) and Coimbatore Junction. The outsides echo the real places. The room layouts are invented. A third map is planned from photos.
+- **Modes:** Bomb (plant or defuse, first to 4 rounds) and Area control (one point, players return after 5 seconds, first to 150 points).
+- **Maps:** Parliament (New Delhi), Coimbatore Junction and Border Ridge, an invented mountain border post for area control only. The outsides of the first two echo the real places. The room layouts are invented. A third location is planned from photos.
 - **Players:** up to 10. Bots fill every empty place.
 - **Online:** one player opens a room and shares the 5-character code. That player's browser runs the match, so they need to keep the page open.
 

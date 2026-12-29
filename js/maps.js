@@ -1,6 +1,7 @@
-// The two named maps. Exteriors echo the real places from public views; every interior layout is invented.
+// Two named maps and an invented one. Exteriors echo the real places from public views; every interior layout is invented.
 function signTex(lines, bg, fg, w = 1024, h = 256, border) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, w, h); if (border) { g.strokeStyle = border; g.lineWidth = 12; g.strokeRect(12, 12, w - 24, h - 24); } g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; const n = lines.length; lines.forEach((l, i) => { let s = h / n * .72; do { g.font = `700 ${s}px "Nirmala UI","Noto Sans Tamil","Noto Sans Devanagari",Archivo,Arial,sans-serif`; s -= 3; } while (g.measureText(l).width > w * .92 && s > 10); g.fillText(l, w / 2, h * (i + .53) / n); }); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
 function sign(world, tex, x, y, z, w, h, ry = 0, glow = .25) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, roughness: .7, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: glow, side: THREE.DoubleSide })); patchLight(m.material); m.position.set(x, y, z); m.rotation.y = ry; world.group.add(m); return m; }
+const turned = l => l.concat(l.map(([n, x, z, f, d, o]) => [n, 30 - x, 26 - z, f, (d + 2) % 4, o])); // the border map is the same from both ends
 const MAPS = {
   parliament: {
     title: 'Parliament', place: 'New Delhi', seed: 11, bw: 24, bh: 24, margin: 12, ground: [L.grass, 0xe8e0c0], extStyle: [L.stone, 0xffe6c4], roof: [L.concrete, 0xe8d4b0], trim: 0x6b4426, parapet: false, voidRoom: 'CH',
@@ -19,6 +20,7 @@ const MAPS = {
     [1, 'NG', 'GR', .8, 2], [1, 'SG', 'GR', .2, 2], [1, 'CO', 'GR', .5], [1, 'ML', 'GR', .5], [1, 'CR', 'GR', .5], [1, 'BS', 'GR', .5], [1, 'NW', 'NG', .6], [1, 'NE', 'NG', .6], [1, 'SW', 'SG', .4], [1, 'SE', 'SG', .4], [1, 'CO', 'ML', .4], [1, 'CR', 'BS', .6], [1, 'NW', 'CO', .5], [1, 'SE', 'BS', .5]],
     ext: [[0, 'NF', 'N', .5, 2], [0, 'LB', 'S', .4, 2], [0, 'LH', 'W', .5, 2], [0, 'UH', 'E', .5, 2]],
     sites: [{ name: 'Green Chamber and Committee Room', f: 0, rooms: ['LH', 'NW'] }, { name: 'Cabinet Room and Broadcast Studio', f: 1, rooms: ['CR', 'BS'] }, { name: 'Library and Records Room', f: 0, rooms: ['LB', 'SW'] }],
+    point: { name: 'Central Hall', x: 8, z: 8, w: 8, h: 8 }, bases: [{ x: 12, z: -8, yaw: Math.PI }, { x: 12, z: 32, yaw: 0 }],
     spawns: [{ name: 'North gate', x: 12, z: -9, yaw: Math.PI }, { name: 'East lawn', x: 32, z: 12, yaw: Math.PI / 2 }, { name: 'South drive', x: 12, z: 32, yaw: 0 }],
     items: [
       ['dais', .4, 12, 0, 3, { hex: 0x2f6b40 }], ['bench', 4.1, 9.9, 0, 1, { hex: 0x2f6b40 }], ['bench', 4.1, 14.1, 0, 1, { hex: 0x2f6b40 }], ['bench', 6.1, 9.9, 0, 1, { hex: 0x2f6b40 }], ['bench', 6.1, 14.1, 0, 1, { hex: 0x2f6b40 }],
@@ -59,6 +61,7 @@ const MAPS = {
     [1, 'FB', 'UC', .5, 2], [1, 'SR', 'RR', .6], [1, 'SR', 'DM', .6], [1, 'RR', 'UC', .5], [1, 'DM', 'UC', .7], [1, 'RR', 'DM', .5], [1, 'UC', 'CR', .4], [1, 'UC', 'SG', .7], [1, 'CR', 'SG', .7]],
     ext: [[0, 'TH', 'S', .5, 2], [0, 'RO', 'E', .5], [0, 'PO', 'W', .9], [0, 'TR', 'S', .3], [0, 'TR', 'S', .95], [0, 'TR', 'N', .3], [0, 'TR', 'N', .95]],
     sites: [{ name: 'Control Room and Signal Equipment', f: 1, rooms: ['CR', 'SG'] }, { name: 'Reservation Office and Refreshments', f: 0, rooms: ['RO', 'RF'] }, { name: 'Waiting Hall and Cloak Room', f: 0, rooms: ['WR', 'CL'] }],
+    point: { name: 'Ticket Hall', x: 10, z: 12, w: 8, h: 10 }, bases: [{ x: -7, z: 11, yaw: -Math.PI / 2 }, { x: 35, z: 11, yaw: Math.PI / 2 }],
     spawns: [{ name: 'State Bank Road', x: 14, z: 30, yaw: 0 }, { name: 'Goods yard', x: -7, z: 10, yaw: -Math.PI / 2 }, { name: 'North tracks', x: 22, z: -7, yaw: Math.PI }],
     items: [
       ['auto', 6, 26, 0, 1], ['auto', 9, 28, 0, 1], ['auto', 21, 27, 0, 3], ['auto', 23.5, 29, 0, 3], ['car', 3, 29, 0, 3, { hex: 0xf0e8d8 }], ['car', 27, 25, 0, 0, { hex: 0x7a2a26 }], ['barrier', 11, 26, 0, 0], ['barrier', 17, 26, 0, 0], ['kiosk', 5, 9, 0, 0], ['kiosk', 23, 9, 0, 0], ['trolley', 9, 9.5, 0, 0], ['trolley', 19, 10, 0, 0], ['trolley', 18, .8, 0, 0], ['kiosk', 23, .3, 0, 0],
@@ -83,6 +86,44 @@ const MAPS = {
       const p1 = signTex(['1', 'PLATFORM'], '#1c4f8a', '#fff', 256, 256); sign(w, p1, X(14), 2.55, X(9), .8, .8, 0, .6); sign(w, signTex(['TICKETS  •  டிக்கெட்'], '#7a1f1a', '#ffe8b8', 800, 130), X(14), 2.65, X(17), 2.6, .42, 0, .7);
       boundary(b, W, H, L.brick, 0xe8c0a0, 1.7); const cs = [0xe8d0b0, 0xc8d4d0, 0xe0b8a0, 0xd8d8c0, 0xb8c8d8]; for (let i = 0; i < 24; i++) { const t = i / 24 * TAU, r = 58 + w.R() * 18, x = W / 2 + Math.cos(t) * r * 1.1, z = H / 2 + Math.sin(t) * r, h = 7 + w.R() * 13, q = 6 + w.R() * 5; b.box(x - q, 0, z - q, x + q, h, z + q, L.facade, cs[i % 5]); }
       for (let i = 0; i < 7; i++) b.cyl(-150 + i * 50, 0, 26 + w.R() * 22, -150, 48, 3, L.grass, 0x8a9aa0, 7); // the Western Ghats beyond the city
+    }
+  },
+  // An invented mountain post. Both ends mirror each other, so neither team has the better side.
+  border: {
+    title: 'Border Ridge', place: 'Mountain border', only: 'ctl', seed: 31, bw: 30, bh: 26, margin: 10, ground: [L.snow, 0xb4bfcc], extStyle: [L.stone, 0xd4d0cc], roof: [L.snow, 0xc4ced8], trim: 0x5a4430, parapet: false, voidRoom: 'WB',
+    sky: { top: 0x2f6cb4, mid: 0xa8c8e4, low: 0xe4ecf2, sun: 0xfff0dc, sunI: 2.1, dir: [.45, .6, -.55], amb: [.52, .6, .72], fog: 0xccdae6, fogD: .0055 },
+    rooms: [
+      [0, 'WB', 'West Bunks', 9, 9, 3, 8, 'bunkroom'], [0, 'CP', 'Command Post', 12, 9, 6, 8, 'command'], [0, 'EB', 'East Bunks', 18, 9, 3, 8, 'bunkroom'],
+      [1, 'WL', 'West Lookout', 9, 9, 3, 8, 'lookout', { open: true }], [1, 'CU', 'Radio Room', 12, 9, 6, 8, 'radio'], [1, 'EL', 'East Lookout', 18, 9, 3, 8, 'lookout', { open: true }],
+      ...[[0, 'WS', 'West Stores', 1, 3, 5, 5, 'store'], [0, 'ES', 'East Stores', 24, 18, 5, 5, 'store'], [0, 'WK', 'West Cookhouse', 2, 18, 5, 5, 'canteen'], [0, 'EK', 'East Cookhouse', 23, 3, 5, 5, 'canteen']].map(r => [...r, { roofCol: 0xc4ced8, roofLayer: L.snow }]),
+    ],
+    stairs: [{ x: 9, z: 10, w: 2, h: 5, dir: 3, open: true }, { x: 19, z: 11, w: 2, h: 5, dir: 2, open: true }],
+    doors: [[0, 'WB', 'CP', .9], [0, 'CP', 'EB', .1], [1, 'WL', 'CU', .5], [1, 'CU', 'EL', .5]],
+    ext: [[0, 'CP', 'N', .25, 2], [0, 'CP', 'S', .75, 2], [0, 'WB', 'W', 1], [0, 'EB', 'E', 0], [0, 'WB', 'S', .5], [0, 'EB', 'N', .5], [0, 'WS', 'S', .5], [0, 'ES', 'N', .5], [0, 'WS', 'E', .5], [0, 'ES', 'W', .5], [0, 'WK', 'E', .5], [0, 'EK', 'W', .5], [0, 'WK', 'N', .5], [0, 'EK', 'S', .5]],
+    sites: [{ name: 'Command Post', f: 0, rooms: ['CP'] }], spawns: [],
+    point: { name: 'Command Post', x: 12, z: 9, w: 6, h: 8, flag: [15, 13, 6.5] }, bases: [{ x: -7.5, z: 13, yaw: -Math.PI / 2 }, { x: 37.5, z: 13, yaw: Math.PI / 2 }],
+    items: turned([
+      ['fence', 14.5, -8.5, 0, 1], ['fence', 14.5, -5.5, 0, 1], ['fence', 14.5, .5, 0, 1], ['fence', 14.5, 3.5, 0, 1],
+      ['rock', -3.5, 13, 0, 0, { s: 1.7, h: 1.9 }], ['rock', -3.5, 8.5, 0, 0, { s: 1.5, h: 1.7 }], ['rock', -3.5, 17.5, 0, 0, { s: 1.5, h: 1.7 }], ['rock', 9.5, .5, 0, 0, { s: 1.3 }], ['rock', 8.5, -6, 0, 0, { s: 1.6, h: 1.2 }], ['rock', 8.5, 23.5, 0, 0, { s: 1.4 }], ['rock', 3.5, 30.5, 0, 0, { s: 1.6, h: 1.3 }], ['rock', 11.5, 31.5, 0, 0, { s: 1.2 }],
+      ['sandbags', 14.4, 11, 0, 0], ['crate', 12.6, 14.6, 0, 0], ['sandbags', 6.5, 12, 0, 1], ['sandbags', 5.5, 15.5, 0, 1], ['sandbags', 11.5, 5.5, 0, 0], ['sandbags', 12.5, 20.5, 0, 0], ['sandbags', 5.5, -2.5, 0, 1], ['sandbags', 8.5, 28.5, 0, 0], ['sandbags', .5, 13.5, 0, 1],
+      ['crate', 7.5, 7.5, 0, 0], ['crate', 8.5, 19.5, 0, 0], ['crate', -1.5, 21.5, 0, 0], ['crate', 1.5, -4.5, 0, 0], ['drum', 7.5, 18.5, 0, 0], ['drum', .5, 9.5, 0, 0], ['drum', 6.5, 1.5, 0, 0], ['car', -7, 5.5, 0, 0, { hex: 0x5a6248 }], ['car', 2.5, 26.5, 0, 3, { hex: 0x5a6248 }], ['barrier', 1.5, 1.5, 0, 0],
+      ...[[-8.5, -7.5], [-4.5, -6.5], [-8.5, 1.5], [3.5, -8.5], [-8.5, 24.5], [-6.5, 30.5], [-2.5, 34.5], [6.5, 34.5], [-2.5, 27.5], [11.5, -8.5]].map(p => ['pine', p[0], p[1], 0, 0]),
+    ]),
+    deco(w, b) {
+      const M = w.M, X = x => (x + M) * C, W = w.W * C, H = w.H * C, P = (x0, z0, x1, z1, h = 0xb89a80) => b.box(X(x0), -.02, X(z0), X(x1), .004, X(z1), L.grass, h);
+      P(-9, 11.5, 9, 14.5); P(21, 11.5, 39, 14.5); P(7, 6.5, 23, 9); P(7, 17, 23, 19.5); P(13, -10, 15, 6.5); P(15, 19.5, 17, 36); P(7, 9, 9, 17); P(21, 9, 23, 17); // trodden ground
+      for (const [x, s] of [[9, -1], [21, 1]]) b.box(X(x) - .2, 3.02, X(9) - .16, X(x) + .2, 3.2, X(17) + .16, L.log, 0x9a7a58); b.box(X(12), 6.5, X(12.8), X(18), 6.72, X(13.2), L.log, 0x8a6a4a);
+      b.cyl(X(15), 6.5, 13, X(13), .07, .04, L.plain, 0xdadada, 8); b.cyl(X(17.4), 6.5, 11, X(9.6), .05, .02, L.plain, 0x9aa4a8, 5); for (const y of [8.5, 9.5, 10.4]) b.box(X(17.4) - .6, y, X(9.6) - .02, X(17.4) + .6, y + .03, X(9.6) + .02, L.plain, 0x9aa4a8);
+      // each end has its own colour: pennants on the huts and a watchtower beyond the wall
+      for (const [q, c] of [[0, 0xf07a28], [1, 0x3aa0dc]]) { const m = (x, z) => q ? [X(30 - x), X(26 - z)] : [X(x), X(z)]; for (const [x, z] of [[1.3, 7.7], [6.7, 18.3]]) { const [a, d] = m(x, z); b.cyl(a, 3.1, 5.4, d, .035, .025, L.plain, 0xd0d0d0, 6); b.box(a, 4.75, d - .012, a + (q ? -.95 : .95), 5.3, d + .012, L.fabric, c); }
+        const [tx, tz] = m(-12.5, 2); for (const s of [-1, 1]) for (const t of [-1, 1]) b.cyl(tx + s * 1.1, 0, 5.2, tz + t * 1.1, .1, .09, L.log, 0x8a6a4a, 6); b.box(tx - 1.5, 5.2, tz - 1.5, tx + 1.5, 5.35, tz + 1.5, L.plank, 0xa88a68); for (const s of [-1, 1]) { b.box(tx - 1.5, 5.35, tz + s * 1.45 - .05, tx + 1.5, 6.2, tz + s * 1.45 + .05, L.plank, 0xa88a68); b.box(tx + s * 1.45 - .05, 5.35, tz - 1.5, tx + s * 1.45 + .05, 6.2, tz + 1.5, L.plank, 0xa88a68); for (const t of [-1, 1]) b.box(tx + s * 1.4 - .05, 6.2, tz + t * 1.4 - .05, tx + s * 1.4 + .05, 7.3, tz + t * 1.4 + .05, L.log, 0x8a6a4a); } b.box(tx - 1.8, 7.3, tz - 1.8, tx + 1.8, 7.5, tz + 1.8, L.snow, 0xd4dee8); }
+      boundary(b, W, H, L.stone, 0xb8b8bc, 1.3);
+      for (let i = 0; i < 34; i++) { const t = i / 34 * TAU, r = 1.16 + w.R() * .25, x = W / 2 + Math.cos(t) * W * .5 * r * 1.15, z = H / 2 + Math.sin(t) * H * .5 * r * 1.2, s = 2 + w.R() * 3; if (x > -s && x < W + s && z > -s && z < H + s) continue; b.geo(new THREE.DodecahedronGeometry(s, 0), new THREE.Matrix4().makeRotationY(w.R() * 6).setPosition(x, s * .2, z), i % 3 ? L.concrete : L.snow, i % 3 ? 0xa0a4aa : 0xd4dee8); }
+      const peak = (x, z, h, r) => { // a ragged cone: snow lies on the high and the gentle faces
+        const S = 13, K = 6, v = []; for (let k = 0; k <= K; k++) { const u = k / K, l = []; for (let i = 0; i < S; i++) { const t = (i + (k & 1) * .5) / S * TAU, q = r * (1 - u) ** 1.15 * (.78 + w.R() * .44); l.push(k === K ? [x, h, z] : [x + Math.cos(t) * q, h * u * (.92 + w.R() * .16) - 2, z + Math.sin(t) * q]); } v.push(l); }
+        const tri = (p, q, s) => { const A = new THREE.Vector3(...p), N = new THREE.Vector3(...q).sub(A).cross(new THREE.Vector3(...s).sub(A)).normalize(); if (!isFinite(N.x) || !N.lengthSq()) return; if (N.y < 0) return tri(p, s, q); const m = (p[1] + q[1] + s[1]) / 3 / h, snow = m + N.y * .35 + w.R() * .12 > .68; const c = lin(snow ? 0xe4ecf6 : 0x8d95a0); for (const g of [p, q, s]) { b.p.push(...g); b.n.push(N.x, N.y, N.z); b.t.push(...c, 0); b.l.push(snow ? L.snow : L.concrete); } };
+        for (let k = 0; k < K; k++) for (let i = 0; i < S; i++) { const j = (i + 1) % S, a = v[k], c = v[k + 1]; if (k & 1) { tri(a[i], a[j], c[j]); tri(a[i], c[j], c[i]); } else { tri(a[i], a[j], c[i]); tri(a[j], c[j], c[i]); } } };
+      for (let i = 0; i < 15; i++) { const t = i / 15 * TAU + w.R() * .2, r = 120 + w.R() * 60; peak(W / 2 + Math.cos(t) * r, H / 2 + Math.sin(t) * r, 38 + w.R() * 46, 42 + w.R() * 22); }
     }
   }
 };
