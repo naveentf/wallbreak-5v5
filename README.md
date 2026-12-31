@@ -32,7 +32,15 @@ The host decides rounds, damage and breakage. Each player's own browser reports 
 | `js/net.js` | Online rooms |
 | `js/relay.js` | Backup route for rooms, through a free public MQTT service, encrypted with a key made from the room code |
 | `js/engine.js`, `js/tex.js`, `js/models.js` | Drawing, textures, models and sound |
+| `js/post.js` | Contact shadows, glow, colour and sharpening |
+| `assets/`, `tools/` | Photo surfaces, skies and guns, and the scripts that build them |
 | `js/ui.js`, `js/main.js` | Menus, display and the frame loop |
 | `test/` | Browser tests, run with Playwright against a local server on port 8123 |
 
 Uses [three.js](https://threejs.org) r160 and [PeerJS](https://peerjs.com) 1.5.4, both MIT licensed.
+
+## Art credits
+
+- Guns: [AAA Weapon Pack](https://github.com/jaineil32624/AAA-Weapon-Pack) by Jaineil Rana (Jaking Company), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed: folding sights removed, meshes simplified, textures shrunk and joined.
+- Surfaces: [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com), CC0. `tools/surfaces.py` lists each one.
+- Skies: Poly Haven, CC0.

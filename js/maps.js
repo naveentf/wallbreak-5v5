@@ -5,7 +5,7 @@ const turned = l => l.concat(l.map(([n, x, z, f, d, o]) => [n, 30 - x, 26 - z, f
 const MAPS = {
   parliament: {
     title: 'Parliament', place: 'New Delhi', seed: 11, bw: 24, bh: 24, margin: 12, ground: [L.grass, 0xe8e0c0], extStyle: [L.stone, 0xffe6c4], roof: [L.concrete, 0xe8d4b0], trim: 0x6b4426, parapet: false, voidRoom: 'CH',
-    sky: { top: 0x3f83c4, mid: 0xb8d4e4, low: 0xf4e4c4, sun: 0xfff0d4, sunI: 2.6, dir: [-.55, .72, .42], amb: [.62, .68, .78], fog: 0xd8dcd4, fogD: .0045 },
+    sky: { img: 'day', sunU: .6001, top: 0x3f83c4, mid: 0xb8d4e4, low: 0xf4e4c4, sun: 0xfff0d4, sunI: 2.6, dir: [-.55, .72, .42], amb: [.62, .68, .78], fog: 0xd8dcd4, fogD: .0045 },
     mask: (x, z) => Math.hypot(x + .5 - 12, z + .5 - 12) < 12.1,
     rooms: [
       [0, 'NW', 'Committee Room', 0, 0, 7, 7, 'office'], [0, 'NE', 'Press Room', 17, 0, 7, 7, 'studio'], [0, 'SW', 'Records Room', 0, 17, 7, 7, 'store'], [0, 'SE', 'Security Office', 17, 17, 7, 7, 'server'],
@@ -43,13 +43,13 @@ const MAPS = {
       const F = (y0, y1, c) => b.box(cx + .05, y0, cz - .015, cx + 2.4, y1, cz + .015, L.plain, c); F(16.3, 16.8, 0xff9a33); F(15.8, 16.3, 0xffffff); F(15.3, 15.8, 0x138a28); b.geo(new THREE.CylinderGeometry(.2, .2, .05, 16), new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(cx + 1.22, 16.05, cz), L.plain, 0x14308a);
       // paths, hedge and boundary wall
       const W = w.W * C, H = w.H * C, P = (x0, z0, x1, z1, l, h, y = .0) => b.box(x0, y - .02, z0, x1, y + .004, z1, l, h); P(cx - 3, 0, cx + 3, cz - 16, L.concrete, 0xe8b890); P(cx - 3, cz + 16, cx + 3, H, L.concrete, 0xe8b890); P(cx + 16, cz - 3, W, cz + 3, L.concrete, 0xe8b890); P(0, cz - 3, cx - 16, cz + 3, L.concrete, 0xe8b890); ring(17.9, 21.5, -.02, .008, L.concrete, 0xe8b890);
-      boundary(b, W, H, L.stone, S2, 1.5); for (let i = 0; i < 26; i++) { const t = i / 26 * TAU, r = 55 + w.R() * 20, x = cx + Math.cos(t) * r, z = cz + Math.sin(t) * r; for (let k = 0; k < 3; k++){ const g = new THREE.SphereGeometry(2.6 + w.R() * 1.6, 8, 6); b.geo(g, new THREE.Matrix4().makeScale(1, .85, 1).setPosition(x + w.R() * 6, 4 + w.R() * 2.5, z + w.R() * 6), L.grass, 0x7f9a58); } }
+      boundary(b, W, H, L.stone, S2, 1.5); for (let i = 0; i < 26; i++) { const t = i / 26 * TAU, r = 55 + w.R() * 20, x = cx + Math.cos(t) * r, z = cz + Math.sin(t) * r; for (let k = 0; k < 3; k++){ const s = 2.6 + w.R() * 1.6; crown(b, x + w.R() * 6, 4 + w.R() * 2.5, z + w.R() * 6, s, w.R); if (!k) b.cyl(x + 3, 0, 5, z + 3, .3, .2, L.log, 0x6a5a4a, 6); } }
       const far = lin(S); void far; for (const s of [-1, 1]) { b.box(cx + s * 70 - 14, 0, cz - 90, cx + s * 70 + 14, 11, cz - 76, L.facade, 0xf0c898); b.cyl(cx + s * 70, 11, 15, cz - 83, 5, 5, L.stone, S, 20); b.geo(new THREE.SphereGeometry(5, 20, 10, 0, TAU, 0, Math.PI / 2), new THREE.Matrix4().setPosition(cx + s * 70, 15, cz - 83), L.concrete, 0xe8d0a8); }
     }
   },
   station: {
     title: 'Coimbatore Junction', place: 'Coimbatore', seed: 23, bw: 28, bh: 22, margin: 11, ground: [L.asphalt, 0xd8d0c8], extStyle: [L.plaster, 0xf4e6c4], roof: [L.concrete, 0xd8d0c0], trim: 0x7a3228, parapet: true, voidRoom: 'TH',
-    sky: { top: 0x4a7fae, mid: 0xe8c79a, low: 0xf6b878, sun: 0xffd09a, sunI: 2.4, dir: [.62, .42, .5], amb: [.6, .56, .56], fog: 0xe4c8a4, fogD: .006 },
+    sky: { img: 'dusk', sunU: .6128, top: 0x4a7fae, mid: 0xe8c79a, low: 0xf6b878, sun: 0xffd09a, sunI: 2.4, dir: [.62, .42, .5], amb: [.6, .56, .56], fog: 0xe4c8a4, fogD: .006 },
     rooms: [
       [0, 'P2', 'Platform 2', 0, 0, 28, 3, 'platform', { open: true }], [0, 'P1', 'Platform 1', 0, 8, 28, 4, 'platform', { open: true }], [0, 'TR', 'Express Coach', 3, 4, 20, 2, 'coach', { ext: [L.plain, 0x2f5f9a], roofCol: 0x9aa8b0, roofLayer: L.steel, wstep: 2 }],
       [0, 'PO', 'Parcel Office', 0, 12, 4, 10, 'parcel'], [0, 'WR', 'Waiting Hall', 4, 12, 6, 5, 'waiting'], [0, 'CL', 'Cloak Room', 4, 17, 6, 5, 'cloak'], [0, 'TH', 'Ticket Hall', 10, 12, 8, 10, 'ticket'], [0, 'RF', 'Refreshments', 18, 12, 6, 5, 'canteen'], [0, 'SM', 'Station Master', 24, 12, 4, 5, 'chief'], [0, 'RO', 'Reservation Office', 18, 17, 10, 5, 'office'],
@@ -91,7 +91,7 @@ const MAPS = {
   // An invented mountain post. Both ends mirror each other, so neither team has the better side.
   border: {
     title: 'Border Ridge', place: 'Mountain border', only: 'ctl', seed: 31, bw: 30, bh: 26, margin: 10, ground: [L.snow, 0xb4bfcc], extStyle: [L.stone, 0xd4d0cc], roof: [L.snow, 0xc4ced8], trim: 0x5a4430, parapet: false, voidRoom: 'WB',
-    sky: { top: 0x2f6cb4, mid: 0xa8c8e4, low: 0xe4ecf2, sun: 0xfff0dc, sunI: 2.1, dir: [.45, .6, -.55], amb: [.52, .6, .72], fog: 0xccdae6, fogD: .0055 },
+    sky: { img: 'mountain', sunU: .5996, top: 0x2f6cb4, mid: 0xa8c8e4, low: 0xe4ecf2, sun: 0xfff0dc, sunI: 2.1, dir: [.45, .6, -.55], amb: [.52, .6, .72], fog: 0xccdae6, fogD: .0055 },
     rooms: [
       [0, 'WB', 'West Bunks', 9, 9, 3, 8, 'bunkroom'], [0, 'CP', 'Command Post', 12, 9, 6, 8, 'command'], [0, 'EB', 'East Bunks', 18, 9, 3, 8, 'bunkroom'],
       [1, 'WL', 'West Lookout', 9, 9, 3, 8, 'lookout', { open: true }], [1, 'CU', 'Radio Room', 12, 9, 6, 8, 'radio'], [1, 'EL', 'East Lookout', 18, 9, 3, 8, 'lookout', { open: true }],
@@ -110,7 +110,7 @@ const MAPS = {
       ...[[-8.5, -7.5], [-4.5, -6.5], [-8.5, 1.5], [3.5, -8.5], [-8.5, 24.5], [-6.5, 30.5], [-2.5, 34.5], [6.5, 34.5], [-2.5, 27.5], [11.5, -8.5]].map(p => ['pine', p[0], p[1], 0, 0]),
     ]),
     deco(w, b) {
-      const M = w.M, X = x => (x + M) * C, W = w.W * C, H = w.H * C, P = (x0, z0, x1, z1, h = 0xb89a80) => b.box(X(x0), -.02, X(z0), X(x1), .004, X(z1), L.grass, h);
+      const M = w.M, X = x => (x + M) * C, W = w.W * C, H = w.H * C, P = (x0, z0, x1, z1, h = 0xb89a80) => b.box(X(x0), -.02, X(z0), X(x1), .004, X(z1), L.dirt, h);
       P(-9, 11.5, 9, 14.5); P(21, 11.5, 39, 14.5); P(7, 6.5, 23, 9); P(7, 17, 23, 19.5); P(13, -10, 15, 6.5); P(15, 19.5, 17, 36); P(7, 9, 9, 17); P(21, 9, 23, 17); // trodden ground
       for (const [x, s] of [[9, -1], [21, 1]]) b.box(X(x) - .2, 3.02, X(9) - .16, X(x) + .2, 3.2, X(17) + .16, L.log, 0x9a7a58); b.box(X(12), 6.5, X(12.8), X(18), 6.72, X(13.2), L.log, 0x8a6a4a);
       b.cyl(X(15), 6.5, 13, X(13), .07, .04, L.plain, 0xdadada, 8); b.cyl(X(17.4), 6.5, 11, X(9.6), .05, .02, L.plain, 0x9aa4a8, 5); for (const y of [8.5, 9.5, 10.4]) b.box(X(17.4) - .6, y, X(9.6) - .02, X(17.4) + .6, y + .03, X(9.6) + .02, L.plain, 0x9aa4a8);
@@ -118,13 +118,15 @@ const MAPS = {
       for (const [q, c] of [[0, 0xf07a28], [1, 0x3aa0dc]]) { const m = (x, z) => q ? [X(30 - x), X(26 - z)] : [X(x), X(z)]; for (const [x, z] of [[1.3, 7.7], [6.7, 18.3]]) { const [a, d] = m(x, z); b.cyl(a, 3.1, 5.4, d, .035, .025, L.plain, 0xd0d0d0, 6); b.box(a, 4.75, d - .012, a + (q ? -.95 : .95), 5.3, d + .012, L.fabric, c); }
         const [tx, tz] = m(-12.5, 2); for (const s of [-1, 1]) for (const t of [-1, 1]) b.cyl(tx + s * 1.1, 0, 5.2, tz + t * 1.1, .1, .09, L.log, 0x8a6a4a, 6); b.box(tx - 1.5, 5.2, tz - 1.5, tx + 1.5, 5.35, tz + 1.5, L.plank, 0xa88a68); for (const s of [-1, 1]) { b.box(tx - 1.5, 5.35, tz + s * 1.45 - .05, tx + 1.5, 6.2, tz + s * 1.45 + .05, L.plank, 0xa88a68); b.box(tx + s * 1.45 - .05, 5.35, tz - 1.5, tx + s * 1.45 + .05, 6.2, tz + 1.5, L.plank, 0xa88a68); for (const t of [-1, 1]) b.box(tx + s * 1.4 - .05, 6.2, tz + t * 1.4 - .05, tx + s * 1.4 + .05, 7.3, tz + t * 1.4 + .05, L.log, 0x8a6a4a); } b.box(tx - 1.8, 7.3, tz - 1.8, tx + 1.8, 7.5, tz + 1.8, L.snow, 0xd4dee8); }
       boundary(b, W, H, L.stone, 0xb8b8bc, 1.3);
-      for (let i = 0; i < 34; i++) { const t = i / 34 * TAU, r = 1.16 + w.R() * .25, x = W / 2 + Math.cos(t) * W * .5 * r * 1.15, z = H / 2 + Math.sin(t) * H * .5 * r * 1.2, s = 2 + w.R() * 3; if (x > -s && x < W + s && z > -s && z < H + s) continue; b.geo(new THREE.DodecahedronGeometry(s, 0), new THREE.Matrix4().makeRotationY(w.R() * 6).setPosition(x, s * .2, z), i % 3 ? L.concrete : L.snow, i % 3 ? 0xa0a4aa : 0xd4dee8); }
-      const peak = (x, z, h, r) => { // a ragged cone: snow lies on the high and the gentle faces
-        const S = 13, K = 6, v = []; for (let k = 0; k <= K; k++) { const u = k / K, l = []; for (let i = 0; i < S; i++) { const t = (i + (k & 1) * .5) / S * TAU, q = r * (1 - u) ** 1.15 * (.78 + w.R() * .44); l.push(k === K ? [x, h, z] : [x + Math.cos(t) * q, h * u * (.92 + w.R() * .16) - 2, z + Math.sin(t) * q]); } v.push(l); }
-        const tri = (p, q, s) => { const A = new THREE.Vector3(...p), N = new THREE.Vector3(...q).sub(A).cross(new THREE.Vector3(...s).sub(A)).normalize(); if (!isFinite(N.x) || !N.lengthSq()) return; if (N.y < 0) return tri(p, s, q); const m = (p[1] + q[1] + s[1]) / 3 / h, snow = m + N.y * .35 + w.R() * .12 > .68; const c = lin(snow ? 0xe4ecf6 : 0x8d95a0); for (const g of [p, q, s]) { b.p.push(...g); b.n.push(N.x, N.y, N.z); b.t.push(...c, 0); b.l.push(snow ? L.snow : L.concrete); } };
-        for (let k = 0; k < K; k++) for (let i = 0; i < S; i++) { const j = (i + 1) % S, a = v[k], c = v[k + 1]; if (k & 1) { tri(a[i], a[j], c[j]); tri(a[i], c[j], c[i]); } else { tri(a[i], a[j], c[i]); tri(a[j], c[j], c[i]); } } };
+      for (let i = 0; i < 34; i++) { const t = i / 34 * TAU, r = 1.16 + w.R() * .25, x = W / 2 + Math.cos(t) * W * .5 * r * 1.15, z = H / 2 + Math.sin(t) * H * .5 * r * 1.2, s = 2 + w.R() * 3; if (x > -s && x < W + s && z > -s && z < H + s) continue; b.geo(boulder(i * 7.7), new THREE.Matrix4().makeRotationY(w.R() * 6).scale(new THREE.Vector3(s, s * .85, s)).setPosition(x, s * .2, z), i % 3 ? L.rock : L.snow, i % 3 ? 0xa0a4aa : 0xd4dee8); }
+      const peak = (x, z, h, r) => { // ridges run down from the summit; snow lies on the high and the gentle ground
+        const S = 56, K = 20, sd = x * .13 + z * .07, v = [], n = []; for (let k = 0; k <= K; k++) { const u = k / K, l = []; for (let i = 0; i < S; i++) { const t = i / S * TAU, c = Math.cos(t), s = Math.sin(t), q = 1 - u, rg = 1 - Math.abs(noise3(c * 2.6 + sd, s * 2.6, u * 1.2) * 2 - 1), r2_ = 1 - Math.abs(noise3(c * 6 + sd, s * 6, u * 4) * 2 - 1), d = r * q ** 1.05; l.push([x + c * d * (.72 + rg * .5 + r2_ * .13), h * u ** 1.12 * (.9 + .1 * u) + (rg * .16 + r2_ * .07 - .1) * h * Math.min(1, q * 3) * u ** .5 - 2, z + s * d * (.72 + rg * .5 + r2_ * .13)]); } v.push(l); }
+        const V = (k, i) => v[clamp(k, 0, K)][(i + S) % S]; for (let k = 0; k <= K; k++) n.push(v[k].map((_, i) => { const a = V(k + 1, i), b = V(k - 1, i), c = V(k, i + 1), d = V(k, i - 1), N = new THREE.Vector3(c[0] - d[0], c[1] - d[1], c[2] - d[2]).cross(new THREE.Vector3(a[0] - b[0], a[1] - b[1], a[2] - b[2])); if (N.y < 0) N.negate(); return N.lengthSq() > 1e-6 ? N.normalize() : new THREE.Vector3(0, 1, 0); }));
+        const tri = (...q) => { const p = q.map(([k, i]) => V(k, i)), N = q.map(([k, i]) => n[k][i % S]), A = new THREE.Vector3(...p[0]), F = new THREE.Vector3(...p[1]).sub(A).cross(new THREE.Vector3(...p[2]).sub(A)); if (F.y < 0) { p.reverse(); N.reverse(); } const e = (p[0][1] + p[1][1] + p[2][1]) / 3 / h, sn = e * .75 + (N[0].y + N[1].y + N[2].y) / 3 * .75 + noise3(p[0][0] * .15, p[0][1] * .15, p[0][2] * .15) * .25 > .98, c = lin(sn ? 0xe4ecf6 : 0x9aa0a8); p.forEach((g, i) => { b.p.push(...g); b.n.push(N[i].x, N[i].y, N[i].z); b.t.push(...c, 0); b.l.push(sn ? L.snow : L.rock); }); };
+        for (let k = 0; k < K; k++) for (let i = 0; i < S; i++) { tri([k, i], [k, i + 1], [k + 1, i]); tri([k, i + 1], [k + 1, i + 1], [k + 1, i]); } };
       for (let i = 0; i < 15; i++) { const t = i / 15 * TAU + w.R() * .2, r = 120 + w.R() * 60; peak(W / 2 + Math.cos(t) * r, H / 2 + Math.sin(t) * r, 38 + w.R() * 46, 42 + w.R() * 22); }
     }
   }
 };
+function crown(b, x, y, z, s, R) { b.geo(new THREE.SphereGeometry(s * .72, 9, 7), new THREE.Matrix4().makeScale(1, .85, 1).setPosition(x, y, z), L.grass, 0x56703c); for (let i = 0; i < 130; i++) { const c = R() * 2 - 1, t = R() * TAU, q = Math.sqrt(1 - c * c), k = s * (.74 + R() * .3), o = [Math.cos(t) * q, c, Math.sin(t) * q], g = .5 + c * .3 + R() * .25; b.leaf([x + o[0] * k, y + o[1] * k * .85, z + o[2] * k], [o[0], o[1] + .35, o[2]], [R() - .5 + o[0] * .5, -.5, R() - .5 + o[2] * .5], .9 + R() * .5, .28 + R() * .14, L.grass, [.6 * g, .74 * g, .32 * g]); } }
 function boundary(b, W, H, l, h, y) { b.box(-.4, 0, -.4, W + .4, y, 0, l, h); b.box(-.4, 0, H, W + .4, y, H + .4, l, h); b.box(-.4, 0, 0, 0, y, H, l, h); b.box(W, 0, 0, W + .4, y, H, l, h); for (let x = 0; x <= W; x += 5) for (const z of [-.2, H + .2]) b.box(x - .28, 0, z - .28, x + .28, y + .35, z + .28, l, h); }

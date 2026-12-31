@@ -1,6 +1,6 @@
-// Guns, soldiers and gadgets, assembled from simple solids.
+// Guns, hands, soldiers and gadgets. The detailed guns come from assets/ (see tools/guns.py); the rest is assembled here.
 const GK = 0x34383b, GM = 0x50565a, GT = 0xa8946c, GL = 0x767e82;
-const SIGHT = { rifle: .125, smg: .115, shotgun: .1, sniper: .13, pistol: .068 };
+const SIGHT = { rifle: .112, smg: .104, shotgun: .116, sniper: .0985, pistol: .066 };
 function gunGeo(k) {
   const g = new Geo(); const rail = (z0, z1, y) => { for (let z = z0; z < z1; z += .02) g.box(.022, .006, .01, GK, 0, y, -z); };
   const dot = (y, z) => { g.box(.05, .012, .06, GK, 0, y - .034, z); for (const s of [-1, 1]) g.box(.003, .05, .022, GK, s * .024, y, z); g.box(.05, .003, .022, GK, 0, y + .025, z); };
@@ -13,8 +13,56 @@ function gunGeo(k) {
   return g.build();
 }
 const GUNLEN = { rifle: .62, smg: .42, shotgun: .62, sniper: .76, pistol: .18 };
+const MUZZLE = { rifle: .64, smg: .5, shotgun: .82, sniper: .89, pistol: .17 }; // where the flash shows on the gun in hand
+// Reads the packed gun file: one full version for your own hands and a light one for everybody else.
+function readGuns(buf) {
+  const n = new DataView(buf).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), o0 = 4 + n, out = {};
+  const geo = (H, o, idx) => { const g = new THREE.BufferGeometry(), v = H.v; g.setAttribute('position', new THREE.BufferAttribute(new Uint16Array(buf, o0 + H.p, v * 4), 4, true)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(buf, o0 + H.n, v * 4), 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(buf, o0 + H.t, v * 2), 2, true)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, o0 + idx[0], idx[1]), 1)); return g; };
+  for (const k in h) { const H = h[k]; out[k] = { lo: H.lo, sz: H.sz, full: geo(H, 0, [H.i, H.ni]), glass: H.ng ? geo(H, 0, [H.g, H.ng]) : null, light: geo(H.L, 0, [H.L.i, H.L.ni]) }; } return out;
+}
+// A rounded frame around the aiming dot, for the guns whose own sights would block the view.
+function optic(y, z, w = .021) {
+  const g = new Geo(), r = (x0, y0, x1, y1, q, P) => { P.moveTo(x0 + q, y0); P.lineTo(x1 - q, y0); P.quadraticCurveTo(x1, y0, x1, y0 + q); P.lineTo(x1, y1 - q); P.quadraticCurveTo(x1, y1, x1 - q, y1); P.lineTo(x0 + q, y1); P.quadraticCurveTo(x0, y1, x0, y1 - q); P.lineTo(x0, y0 + q); P.quadraticCurveTo(x0, y0, x0 + q, y0); return P; };
+  const s = r(-w, -.017, w, .019, .006, new THREE.Shape()); s.holes.push(r(-w + .003, -.0135, w - .003, .0158, .005, new THREE.Path())); const e = new THREE.ExtrudeGeometry(s, { depth: .03, bevelEnabled: true, bevelSize: .0012, bevelThickness: .0012, bevelSegments: 2, curveSegments: 5 }); e.translate(0, 0, -.015); g.add(e, 0x1b1c1d, 0, y, z);
+  g.box(.03, .012, .062, 0x1a1b1c, 0, y - .023, z + .012); g.box(.036, .008, .05, 0x232425, 0, y - .031, z + .012); for (const q of [-.008, .03]) g.cyl(.0045, .0045, .008, 0x3a3c3e, .021, y - .028, z + q, 0, 0, Math.PI / 2, 8); g.box(.014, .004, .02, 0x2c2e30, 0, y - .0155, z + .028); return g.build();
+}
+const GLOVE = 0x2b2926, GLOVE2 = 0x47423a;
+function finger(g, pts, r) { for (let i = 0; i + 1 < pts.length; i++) { g.limb(pts[i], pts[i + 1], r * (1 - i * .07), r * (1 - (i + 1) * .07), GLOVE); } g.sph(r * 1.12, GLOVE2, ...pts[1]); }
+function sleeve(g, a, b, hex) { const N = 9, at = t => a.map((v, i) => lerp(v, b[i], t)); g.limb(at(-.16), at(.05), .026, .029, GLOVE); g.limb(at(-.02), at(.06), .032, .033, 0x191816); for (let i = 0; i < N; i++) { const t0 = .06 + i / N * .94, t1 = .06 + (i + 1) / N * .94, w = .034 + t0 * .022; g.limb(at(t0), at(t1), w + (i & 1 ? .0035 : 0), w + (i & 1 ? 0 : .0035) + .002, hex); } }
+function handRight(hex) { // closed around the grip, first finger along the trigger
+  const g = new Geo(); for (let i = 0; i < 3; i++) { const y = -.026 - i * .0205, z = -y * .3; finger(g, [[.026, y + .002, .03 + z], [.0255, y, -.008 + z], [.004, y - .001, -.03 + z], [-.019, y - .001, -.018 + z], [-.022, y, .004 + z]], .0102 - i * .0006); }
+  finger(g, [[.026, .004, .026], [.025, .008, -.012], [.017, .003, -.036], [.004, .001, -.05]], .0098); finger(g, [[.014, -.004, .048], [-.012, .004, .046], [-.024, .003, .022], [-.024, .0, -.006]], .0112);
+  const p = new THREE.SphereGeometry(1, 14, 10); p.scale(.021, .046, .031); g.add(p, GLOVE, .016, -.036, .048, -.3, 0, 0); g.limb([.02, -.052, .062], [.032, -.078, .108], .029, .026, GLOVE); sleeve(g, [.032, -.078, .108], [.13, -.25, .42], hex); return g.build();
+}
+function handLeft(hex, w = .025) { // palm up under the front of the gun, fingers up its far side
+  const g = new Geo(); for (let i = 0; i < 4; i++) { const z = -.034 + i * .021, k = i === 3 ? .8 : 1; finger(g, [[-.012, -.016, z + .004], [w * .65, -.014, z], [w + .009, .004, z - .001], [w + .009, .004 + .021 * k, z - .001], [w + .003, .004 + .034 * k, z]], .0104 - (i === 3 ? .0012 : 0)); }
+  finger(g, [[-.014, -.016, .03], [-w - .006, -.003, .012], [-w - .009, .016, -.008], [-w - .006, .024, -.028]], .0116); const p = new THREE.SphereGeometry(1, 14, 10); p.scale(.031, .017, .045); g.add(p, GLOVE, -.007, -.021, .006); g.limb([-.012, -.024, .03], [-.034, -.044, .078], .026, .025, GLOVE); sleeve(g, [-.034, -.044, .078], [-.2, -.24, .4], hex); return g.build();
+}
+// Adds woven cloth detail to plain coloured models, projected from three sides so it needs no unwrapping.
+function cloth(m, size) {
+  const old = m.onBeforeCompile, key = m.customProgramCacheKey(); m.onBeforeCompile = (s, r) => {
+    if (old) old.call(m, s, r); s.uniforms.uTexC = { value: texArray }; s.uniforms.uTexD = { value: texDetail }; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOP; varying vec3 vON;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOP=position; vON=normal;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+precision highp sampler2DArray; uniform sampler2DArray uTexC,uTexD; varying vec3 vOP; varying vec3 vON; vec3 clothN;`).replace('#include <color_fragment>', `#include <color_fragment>
+{ vec3 q=vOP*${(1 / size).toFixed(3)},w=pow(abs(vON),vec3(4.)); w/=w.x+w.y+w.z+.001; float F=${L.fabric}.; vec3 c=texture(uTexC,vec3(q.zy,F)).rgb*w.x+texture(uTexC,vec3(q.xz,F)).rgb*w.y+texture(uTexC,vec3(q.xy,F)).rgb*w.z; float a=dot(textureLod(uTexC,vec3(q.xy,F),9.).rgb,vec3(.333)); diffuseColor.rgb*=1.45*mix(1.,dot(c,vec3(.333))/max(a,.01),.75);
+ vec2 nx=texture(uTexD,vec3(q.zy,F)).rg*2.-1.,ny=texture(uTexD,vec3(q.xz,F)).rg*2.-1.,nz=texture(uTexD,vec3(q.xy,F)).rg*2.-1.; clothN=vec3(0.,nx.y,nx.x)*w.x+vec3(ny.x,0.,ny.y)*w.y+vec3(nz.x,nz.y,0.)*w.z; }`).replace('#include <normal_fragment_maps>', 'normal=normalize(normal+clothN*.7);');
+  }; m.customProgramCacheKey = () => key + 'cloth' + size; return m;
+}
 const Models = {
-  init() { this.guns = {}; for (const k in SIGHT) this.guns[k] = gunGeo(k); this.mat = patchLight(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .72, metalness: .05 })); this.vmMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .5, metalness: .25 }); this.body = [this.soldier(0), this.soldier(1)]; this.gad = this.gadgets(); },
+  // The detailed guns. If they cannot be fetched, the game still starts with the simple ones.
+  async load(base = '') {
+    const tex = async (f, srgb) => { const im = await picture(base + 'assets/' + f + '.webp'), t = new THREE.Texture(im); if (matchMedia('(pointer: coarse)').matches) { const c = document.createElement('canvas'); c.width = im.width / 2; c.height = im.height / 2; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); t.image = c; } if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; return t; };
+    try { const [b, map, nrm, orm] = await Promise.all([fetch(base + 'assets/guns.bin?v=7').then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }), tex('guns_c', 1), tex('guns_n'), tex('guns_m')]); this.real = readGuns(b); this.tex = { map, nrm, orm }; } catch (e) { console.warn('Simple guns in use', e); this.real = null; }
+  },
+  init() {
+    this.guns = {}; for (const k in SIGHT) this.guns[k] = gunGeo(k); this.mat = cloth(patchLight(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8, metalness: 0 })), .5); this.vmMat = cloth(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .82, metalness: 0 }), .22); this.dark = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .5, metalness: .6 });
+    if (this.real) { const T = this.tex, P = { map: T.map, normalMap: T.nrm, roughnessMap: T.orm, metalnessMap: T.orm, roughness: 1, metalness: 1, color: 0xffffff }; this.gunVm = new THREE.MeshStandardMaterial(P); this.gunVm.normalScale.set(1, 1); this.gunMat = patchLight(new THREE.MeshStandardMaterial({ ...P, normalMap: null, envMapIntensity: .5 })); this.lens = new THREE.MeshStandardMaterial({ color: 0x0c1420, roughness: .06, metalness: .9 }); }
+    Engine.shiny = [this.vmMat, this.dark, this.gunVm, this.gunMat, this.lens].filter(Boolean); Engine.vmShiny = Engine.shiny.filter(m => m !== this.gunMat); this.body = [this.soldier(0), this.soldier(1)]; this.gad = this.gadgets();
+  },
+  scaled(m, k) { const R = this.real[k]; m.scale.setScalar(R.sz); m.position.set(...R.lo); return m; },
+  held(k) { // the gun in your own hands
+    const g = new THREE.Group(); if (!this.real) { g.add(new THREE.Mesh(this.guns[k], this.vmMat)); return g; } const R = this.real[k]; g.add(this.scaled(new THREE.Mesh(R.full, this.gunVm), k)); if (R.glass && k !== 'smg') g.add(this.scaled(new THREE.Mesh(R.glass, this.lens), k)); if (k === 'rifle' || k === 'shotgun') g.add(new THREE.Mesh(optic(SIGHT[k], k === 'rifle' ? -.09 : -.05), this.dark)); return g;
+  },
   soldier(side) { // 0 attack, 1 defence
     const U = side ? 0x2f3d4c : 0x7a6a4a, V = side ? 0x1f2830 : 0x4c4a36, P = side ? 0x27323e : 0x6a5e44, B = 0x1c1a18, S = 0xa87858, A = side ? 0x3aa0dc : 0xf07a28; const o = {};
     const up = new Geo(); up.cap(.165, .3, U, 0, .3, 0); up.box(.36, .4, .27, V, 0, .32, -.005); for (let i = -1; i <= 1; i++)up.box(.095, .13, .06, V === 0x1f2830 ? 0x2a3640 : 0x5c5a42, i * .112, .2, -.16); up.box(.3, .34, .13, V, 0, .34, .17); up.box(.2, .1, .05, B, 0, .45, .25); up.box(.35, .07, .25, B, 0, .02, 0); up.cap(.085, .08, S, 0, .56, 0);
@@ -28,7 +76,7 @@ const Models = {
   mesh(k) { const m = new THREE.Mesh(this.gad[k], this.mat); m.castShadow = true; return m; },
   person(side) {
     const g = new THREE.Group(), B = this.body[side], M = this.mat, mk = (geo, par, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, M); m.position.set(x, y, z); m.castShadow = true; par.add(m); return m; };
-    const root = new THREE.Group(); g.add(root); const o = { g, root, side }; o.hip = new THREE.Group(); root.add(o.hip); o.up = new THREE.Group(); o.hip.add(o.up); mk(B.upper, o.up); o.head = mk(B.head, o.up, 0, .62, 0); o.legs = [-1, 1].map(s => { const th = new THREE.Group(); th.position.set(s * .1, 0, 0); o.hip.add(th); mk(B.thigh, th); const sh = new THREE.Group(); sh.position.y = -.43; th.add(sh); mk(B.shin, sh); return { th, sh }; }); o.gun = {}; for (const k in this.guns) { o.gun[k] = mk(this.guns[k], o.up, .1, .38, -.3); o.gun[k].visible = false; } o.phase = rand(9); o.dead = 0; return o;
+    const root = new THREE.Group(); g.add(root); const o = { g, root, side }; o.hip = new THREE.Group(); root.add(o.hip); o.up = new THREE.Group(); o.hip.add(o.up); mk(B.upper, o.up); o.head = mk(B.head, o.up, 0, .62, 0); o.legs = [-1, 1].map(s => { const th = new THREE.Group(); th.position.set(s * .1, 0, 0); o.hip.add(th); mk(B.thigh, th); const sh = new THREE.Group(); sh.position.y = -.43; th.add(sh); mk(B.shin, sh); return { th, sh }; }); o.gun = {}; for (const k in this.guns) { const h = o.gun[k] = new THREE.Group(); h.position.set(.1, .38, -.3); o.up.add(h); const m = this.real ? this.scaled(new THREE.Mesh(this.real[k].light, this.gunMat), k) : new THREE.Mesh(this.guns[k], M); m.castShadow = true; h.add(m); h.visible = false; } o.phase = rand(9); o.dead = 0; return o;
   },
   pose(o, a, dt) { // a: {x,y,z,yaw,pitch,crouch,lean,wep,alive,speed,busy}
     o.g.position.set(a.x, a.y, a.z); o.g.rotation.y = a.yaw; if (!a.alive) { o.dead = Math.min(1, o.dead + dt * 2.4); const k = 1 - (1 - o.dead) ** 2; o.root.rotation.x = k * 1.5 * (o.fall || 1); o.root.position.y = .13 * k; o.hip.position.y = lerp(.88, .86, k); o.up.rotation.set(-.2 * k, 0, .25 * k); o.legs[0].th.rotation.x = .5 * k; o.legs[0].sh.rotation.x = -.8 * k; o.legs[1].th.rotation.x = -.1; return; } if (o.dead) { o.dead = 0; o.root.rotation.x = 0; o.root.position.y = 0; }

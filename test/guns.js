@@ -1,0 +1,8 @@
+// Pictures of every gun, held and aimed: node test/guns.js [low|high] -> /tmp/g_<gun>_<0|1>.png
+const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: 960, height: 540 } }); p.on('pageerror', e => console.log('ERR', e.stack.slice(0, 500))); p.on('console', m => /error|warn/.test(m.type()) && !/GPU stall|deprecated/.test(m.text()) && console.log('LOG', m.text().slice(0, 300)));
+  await p.goto('http://localhost:8123/index.html'); await p.waitForFunction('window.ready', null, { timeout: 90000 }); if (process.argv[2]) await p.evaluate(q => { G.set.q = q; UI.applySet(); }, process.argv[2]);
+  await p.evaluate(() => { UI.lock = () => { UI.show('hud'); Player.noLock = true; }; UI.sel.map = 'parliament'; UI.preview(); UI.sel.team = 0; UI.startSolo(); }); await p.waitForTimeout(800);
+  await p.evaluate(() => { Bots.run = () => { }; G.ev('ph', ['action', 170]); Player.droneOn = false; const m = G.me; m.x = 6; m.z = 6; m.y = 0; Player.viewY = null; m.yaw = -2.4; m.pitch = 0; });
+  for (const k of ['rifle', 'smg', 'shotgun', 'sniper', 'pistol']) { await p.evaluate(k => { const m = G.me; m.load.wep = k === 'pistol' ? 'rifle' : k; m.ammo[k] = m.ammo[k] || [9, 9]; m.wep = k; Player.swapT = 0; Player.rmb = false; Player.ads = 0; Player.keys = {}; }, k); await p.waitForTimeout(500); await p.screenshot({ path: `/tmp/g_${k}_0.png` }); await p.evaluate(() => { Player.rmb = true; }); await p.waitForTimeout(900); if (k === 'sniper') await p.evaluate(() => { }); await p.screenshot({ path: `/tmp/g_${k}_1.png` }); }
+  await b.close(); })();
