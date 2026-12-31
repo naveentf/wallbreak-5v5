@@ -176,7 +176,7 @@ class World {
   connected(R) { const free = R.cells.filter(n => !this.blocked[n]); if (!free.length) return false; const s = new Set(free), q = [free[0]]; s.delete(free[0]); while (q.length) { const n = q.pop(), x = n % this.N % this.W; for (const m of [n + 1, n - 1, n + this.W, n - this.W]) if (s.has(m) && Math.abs(m % this.N % this.W - x) < 2) { s.delete(m); q.push(m); } } return s.size === 0; }
   finish() {
     this.staticMesh = this.colBatch.mesh(makeWorldMaterial(false)); this.group.add(this.staticMesh); const n = this.chunks.length, g = new THREE.BoxGeometry(1, 1, 1); const A = new Float32Array(n * 4), B = new Float32Array(n * 4), X = new Float32Array(n);
-    this.inst = new THREE.InstancedMesh(g, makeWorldMaterial(true), n); this.inst.frustumCulled = false; this.inst.castShadow = this.inst.receiveShadow = true;
+    this.inst = new THREE.InstancedMesh(g, makeWorldMaterial(true), n); this.staticMesh.layers.enable(1); this.inst.layers.enable(1); this.inst.frustumCulled = false; this.inst.castShadow = this.inst.receiveShadow = true;
     this.chunks.forEach((c, i) => { A.set(c.a, i * 4); B.set(c.b, i * 4); X[i] = c.axis === 0 ? 0 : c.axis === 1 ? 1 : 2; this.place(c); }); g.setAttribute('iA', new THREE.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new THREE.InstancedBufferAttribute(B, 4)); g.setAttribute('iAx', new THREE.InstancedBufferAttribute(X, 1)); this.iA = g.attributes.iA; this.iB = g.attributes.iB; this.group.add(this.inst); this.pos0 = this.staticMesh.geometry.attributes.position.array.slice();
     this.bombsMesh = [];
   }
