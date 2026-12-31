@@ -6,6 +6,7 @@ const MAPS = {
   parliament: {
     title: 'Parliament', place: 'New Delhi', seed: 11, bw: 24, bh: 24, margin: 12, ground: [L.grass, 0xe8e0c0], extStyle: [L.stone, 0xffe6c4], roof: [L.concrete, 0xe8d4b0], trim: 0x6b4426, parapet: false, voidRoom: 'CH',
     sky: { img: 'day', sunU: .6001, top: 0x3f83c4, mid: 0xb8d4e4, low: 0xf4e4c4, sun: 0xfff0d4, sunI: 2.6, dir: [-.55, .72, .42], amb: [.62, .68, .78], fog: 0xd8dcd4, fogD: .0045 },
+    cover: (x, z) => Math.hypot(x - 24 * C, z - 24 * C) < 17.9 ? 6.3 : 0, lampPosts: [[6, -4, 1], [18, -4, 1], [28, 7, 2], [27, 18, 2], [6, 28, 3], [18, 28, 3], [-4, 7, 0], [-4, 18, 0]],
     mask: (x, z) => Math.hypot(x + .5 - 12, z + .5 - 12) < 12.1,
     rooms: [
       [0, 'NW', 'Committee Room', 0, 0, 7, 7, 'office'], [0, 'NE', 'Press Room', 17, 0, 7, 7, 'studio'], [0, 'SW', 'Records Room', 0, 17, 7, 7, 'store'], [0, 'SE', 'Security Office', 17, 17, 7, 7, 'server'],
@@ -26,7 +27,7 @@ const MAPS = {
       ['dais', .4, 12, 0, 3, { hex: 0x2f6b40 }], ['bench', 4.1, 9.9, 0, 1, { hex: 0x2f6b40 }], ['bench', 4.1, 14.1, 0, 1, { hex: 0x2f6b40 }], ['bench', 6.1, 9.9, 0, 1, { hex: 0x2f6b40 }], ['bench', 6.1, 14.1, 0, 1, { hex: 0x2f6b40 }],
       ['dais', 23.6, 12, 0, 1, { hex: 0x8a2329 }], ['bench', 19.9, 9.9, 0, 3, { hex: 0x8a2329 }], ['bench', 19.9, 14.1, 0, 3, { hex: 0x8a2329 }], ['bench', 17.9, 9.9, 0, 3, { hex: 0x8a2329 }], ['bench', 17.9, 14.1, 0, 3, { hex: 0x8a2329 }],
       ['bench', 10.5, 10, 0, 0, { hex: 0x7a3a30 }], ['bench', 13.5, 14, 0, 2, { hex: 0x7a3a30 }], ['rug', 12, 12, 0, 0, { w: 4.4, d: 4.4, hex: 0x8a2f2a }],
-      ['car', 5, -6.5, 0, 3, {}], ['car', 20, 31, 0, 1, {}], ['car', 29, 4, 0, 0, { hex: 0x2a2c2e }], ['barrier', 9, -4, 0, 0], ['barrier', 15, -4, 0, 0], ['barrier', 28, 9, 0, 1], ['barrier', 28, 15, 0, 1], ['barrier', 9, 28, 0, 0], ['barrier', 15, 28, 0, 0], ['barrier', -4, 12, 0, 1],
+      ['car', 5, -6.5, 0, 3, { fire: 1.1, hex: 0x4a4644 }], ['car', 20, 31, 0, 1, { fire: 1.1, hex: 0x4a4644 }], ['car', 29, 4, 0, 0, { hex: 0x2a2c2e, lights: 1 }], ['barrier', 9, -4, 0, 0], ['barrier', 15, -4, 0, 0], ['barrier', 28, 9, 0, 1], ['barrier', 28, 15, 0, 1], ['barrier', 9, 28, 0, 0], ['barrier', 15, 28, 0, 0], ['barrier', -4, 12, 0, 1],
       ...[[-6, -6], [-8, 3], [-7, 20], [-6, 30], [30, -6], [32, 20], [30, 30], [2, 32], [24, -8], [-9, 11], [-1, -8]].map(p => ['tree', p[0], p[1], 0, 0]),
     ],
     shade(x, z) { const d = Math.hypot(x - 24 * C, z - 24 * C); return d < 16.6 ? .72 : d < 19 ? .95 : 1.05; },
@@ -50,6 +51,7 @@ const MAPS = {
   station: {
     title: 'Coimbatore Junction', place: 'Coimbatore', seed: 23, bw: 28, bh: 22, margin: 11, ground: [L.asphalt, 0xd8d0c8], extStyle: [L.plaster, 0xf4e6c4], roof: [L.concrete, 0xd8d0c0], trim: 0x7a3228, parapet: true, voidRoom: 'TH',
     sky: { img: 'dusk', sunU: .6128, top: 0x4a7fae, mid: 0xe8c79a, low: 0xf6b878, sun: 0xffd09a, sunI: 2.4, dir: [.62, .42, .5], amb: [.6, .56, .56], fog: 0xe4c8a4, fogD: .006 },
+    lampPosts: [[4, 24, 1], [20, 24, 1], [13, 28, 3], [-3, 10, 0], [31, 12, 2], [10, -3, 1], [24, -3, 1]],
     rooms: [
       [0, 'P2', 'Platform 2', 0, 0, 28, 3, 'platform', { open: true }], [0, 'P1', 'Platform 1', 0, 8, 28, 4, 'platform', { open: true }], [0, 'TR', 'Express Coach', 3, 4, 20, 2, 'coach', { ext: [L.plain, 0x2f5f9a], roofCol: 0x9aa8b0, roofLayer: L.steel, wstep: 2 }],
       [0, 'PO', 'Parcel Office', 0, 12, 4, 10, 'parcel'], [0, 'WR', 'Waiting Hall', 4, 12, 6, 5, 'waiting'], [0, 'CL', 'Cloak Room', 4, 17, 6, 5, 'cloak'], [0, 'TH', 'Ticket Hall', 10, 12, 8, 10, 'ticket'], [0, 'RF', 'Refreshments', 18, 12, 6, 5, 'canteen'], [0, 'SM', 'Station Master', 24, 12, 4, 5, 'chief'], [0, 'RO', 'Reservation Office', 18, 17, 10, 5, 'office'],
@@ -64,8 +66,8 @@ const MAPS = {
     point: { name: 'Ticket Hall', x: 10, z: 12, w: 8, h: 10 }, bases: [{ x: -7, z: 11, yaw: -Math.PI / 2 }, { x: 35, z: 11, yaw: Math.PI / 2 }],
     spawns: [{ name: 'State Bank Road', x: 14, z: 30, yaw: 0 }, { name: 'Goods yard', x: -7, z: 10, yaw: -Math.PI / 2 }, { name: 'North tracks', x: 22, z: -7, yaw: Math.PI }],
     items: [
-      ['auto', 6, 26, 0, 1], ['auto', 9, 28, 0, 1], ['auto', 21, 27, 0, 3], ['auto', 23.5, 29, 0, 3], ['car', 3, 29, 0, 3, { hex: 0xf0e8d8 }], ['car', 27, 25, 0, 0, { hex: 0x7a2a26 }], ['barrier', 11, 26, 0, 0], ['barrier', 17, 26, 0, 0], ['kiosk', 5, 9, 0, 0], ['kiosk', 23, 9, 0, 0], ['trolley', 9, 9.5, 0, 0], ['trolley', 19, 10, 0, 0], ['trolley', 18, .8, 0, 0], ['kiosk', 23, .3, 0, 0],
-      ['crate', -4, 14, 0, 0], ['crate', -5, 15, 0, 0], ['barrier', -4, 5, 0, 1], ['crate', 31, 14, 0, 0], ['auto', 31, 8, 0, 0], ['trolley', 30, 18, 0, 1], ['crate', 20, -4, 0, 0], ['barrier', 14, -5, 0, 0], ['crate', 6, -4, 0, 0],
+      ['auto', 6, 26, 0, 1], ['auto', 9, 28, 0, 1], ['auto', 21, 27, 0, 3], ['auto', 23.5, 29, 0, 3], ['car', 3, 29, 0, 3, { hex: 0x4a4644, fire: 1.1 }], ['car', 27, 25, 0, 0, { hex: 0x7a2a26, lights: 1 }], ['barrier', 11, 26, 0, 0], ['barrier', 17, 26, 0, 0], ['kiosk', 5, 9, 0, 0], ['kiosk', 23, 9, 0, 0], ['trolley', 9, 9.5, 0, 0], ['trolley', 19, 10, 0, 0], ['trolley', 18, .8, 0, 0], ['kiosk', 23, .3, 0, 0],
+      ['crate', -4, 14, 0, 0], ['crate', -5, 15, 0, 0], ['barrier', -4, 5, 0, 1], ['crate', 31, 14, 0, 0], ['auto', 31, 8, 0, 0, { fire: .8 }], ['trolley', 30, 18, 0, 1], ['crate', 20, -4, 0, 0], ['barrier', 14, -5, 0, 0], ['crate', 6, -4, 0, 0],
       ...[[-6, 24], [-3, 30], [33, 28], [34, 20], [0, 25]].map(p => ['palm', p[0], p[1], 0, 0]), ...[[33, 2], [-8, -6], [34, -6]].map(p => ['tree', p[0], p[1], 0, 0]),
     ],
     deco(w, b) {
@@ -90,7 +92,7 @@ const MAPS = {
   },
   // An invented mountain post. Both ends mirror each other, so neither team has the better side.
   border: {
-    title: 'Border Ridge', place: 'Mountain border', only: 'ctl', seed: 31, bw: 30, bh: 26, margin: 10, ground: [L.snow, 0xb4bfcc], extStyle: [L.stone, 0xd4d0cc], roof: [L.snow, 0xc4ced8], trim: 0x5a4430, parapet: false, voidRoom: 'WB',
+    title: 'Border Ridge', place: 'Mountain border', only: 'ctl', snow: 1, storm: { amb: [.24, .29, .38], fog: 0x2c3645, fogD: .014, grade: [.24, .29, .38] }, lampPosts: [[10, 22, 3], [20, 4, 1], [-5, 11, 0], [35, 15, 2], [3, 3, 1], [27, 23, 3]], seed: 31, bw: 30, bh: 26, margin: 10, ground: [L.snow, 0xb4bfcc], extStyle: [L.stone, 0xd4d0cc], roof: [L.snow, 0xc4ced8], trim: 0x5a4430, parapet: false, voidRoom: 'WB',
     sky: { img: 'mountain', sunU: .5996, top: 0x2f6cb4, mid: 0xa8c8e4, low: 0xe4ecf2, sun: 0xfff0dc, sunI: 2.1, dir: [.45, .6, -.55], amb: [.52, .6, .72], fog: 0xccdae6, fogD: .0055 },
     rooms: [
       [0, 'WB', 'West Bunks', 9, 9, 3, 8, 'bunkroom'], [0, 'CP', 'Command Post', 12, 9, 6, 8, 'command'], [0, 'EB', 'East Bunks', 18, 9, 3, 8, 'bunkroom'],
@@ -106,7 +108,7 @@ const MAPS = {
       ['fence', 14.5, -8.5, 0, 1], ['fence', 14.5, -5.5, 0, 1], ['fence', 14.5, .5, 0, 1], ['fence', 14.5, 3.5, 0, 1],
       ['rock', -3.5, 13, 0, 0, { s: 1.7, h: 1.9 }], ['rock', -3.5, 8.5, 0, 0, { s: 1.5, h: 1.7 }], ['rock', -3.5, 17.5, 0, 0, { s: 1.5, h: 1.7 }], ['rock', 9.5, .5, 0, 0, { s: 1.3 }], ['rock', 8.5, -6, 0, 0, { s: 1.6, h: 1.2 }], ['rock', 8.5, 23.5, 0, 0, { s: 1.4 }], ['rock', 3.5, 30.5, 0, 0, { s: 1.6, h: 1.3 }], ['rock', 11.5, 31.5, 0, 0, { s: 1.2 }],
       ['sandbags', 14.4, 11, 0, 0], ['crate', 12.6, 14.6, 0, 0], ['sandbags', 6.5, 12, 0, 1], ['sandbags', 5.5, 15.5, 0, 1], ['sandbags', 11.5, 5.5, 0, 0], ['sandbags', 12.5, 20.5, 0, 0], ['sandbags', 5.5, -2.5, 0, 1], ['sandbags', 8.5, 28.5, 0, 0], ['sandbags', .5, 13.5, 0, 1],
-      ['crate', 7.5, 7.5, 0, 0], ['crate', 8.5, 19.5, 0, 0], ['crate', -1.5, 21.5, 0, 0], ['crate', 1.5, -4.5, 0, 0], ['drum', 7.5, 18.5, 0, 0], ['drum', .5, 9.5, 0, 0], ['drum', 6.5, 1.5, 0, 0], ['car', -7, 5.5, 0, 0, { hex: 0x5a6248 }], ['car', 2.5, 26.5, 0, 3, { hex: 0x5a6248 }], ['barrier', 1.5, 1.5, 0, 0],
+      ['crate', 7.5, 7.5, 0, 0], ['crate', 8.5, 19.5, 0, 0], ['crate', -1.5, 21.5, 0, 0], ['crate', 1.5, -4.5, 0, 0], ['drum', 7.5, 18.5, 0, 0, { fire: .55 }], ['drum', .5, 9.5, 0, 0, { fire: .55 }], ['drum', 6.5, 1.5, 0, 0], ['car', -7, 5.5, 0, 0, { hex: 0x4a4644, fire: 1.1 }], ['car', 2.5, 26.5, 0, 3, { hex: 0x5a6248 }], ['barrier', 1.5, 1.5, 0, 0],
       ...[[-8.5, -7.5], [-4.5, -6.5], [-8.5, 1.5], [3.5, -8.5], [-8.5, 24.5], [-6.5, 30.5], [-2.5, 34.5], [6.5, 34.5], [-2.5, 27.5], [11.5, -8.5]].map(p => ['pine', p[0], p[1], 0, 0]),
     ]),
     deco(w, b) {

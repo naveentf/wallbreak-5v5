@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e2401b'/%3E%3Cpath d='M4 9h10v6H4zM17 9h11v6H17zM4 18h6v6H4zM21 18h7v6h-7z' fill='%23f4f1ea'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Saira+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/game.css?v=7">
+<link rel="stylesheet" href="css/game.css?v=8">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -71,12 +71,13 @@
   <div class="row"><label for="sFov">Field of view</label><input id="sFov" type="range" min="60" max="100" step="1"><output></output></div>
   <div class="row"><label for="sVol">Volume</label><input id="sVol" type="range" min="0" max="1" step=".05"><output></output></div>
   <div class="row"><label for="sQ">Graphics</label><select id="sQ"><option value="auto">Adjust automatically</option><option value="high">High</option><option value="low">Low, for older laptops</option></select></div>
+  <div class="row"><label for="sWx">Weather</label><select id="sWx"><option value="storm">Storm at dusk</option><option value="clear">Clear day</option></select></div>
   <div class="row"><label for="sAds">Right click toggles aiming</label><input id="sAds" type="checkbox"></div>
   <div class="go"><button class="main back">Done</button></div></section>
 <section id="end" class="panel" hidden><h2 id="eTitle"></h2><p class="lead" id="eScore"></p><div id="eBoard"></div><div class="go"><button id="again" class="main">Continue</button></div></section>
 <div id="load"><b id="loadT">Wallbreak</b><div><i id="loadB"></i></div></div>
 
 <script src="js/three.min.js"></script><script src="js/peerjs.min.js"></script>
-<script src="js/tex.js?v=7"></script><script src="js/world.js?v=7"></script><script src="js/props.js?v=7"></script><script src="js/maps.js?v=7"></script><script src="js/post.js?v=7"></script><script src="js/engine.js?v=7"></script><script src="js/models.js?v=7"></script><script src="js/relay.js?v=7"></script><script src="js/net.js?v=7"></script><script src="js/game.js?v=7"></script><script src="js/touch.js?v=7"></script><script src="js/player.js?v=7"></script><script src="js/bots.js?v=7"></script><script src="js/ui.js?v=7"></script><script src="js/main.js?v=7"></script>
+<script src="js/storm.js?v=8"></script><script src="js/tex.js?v=8"></script><script src="js/world.js?v=8"></script><script src="js/props.js?v=8"></script><script src="js/maps.js?v=8"></script><script src="js/post.js?v=8"></script><script src="js/engine.js?v=8"></script><script src="js/models.js?v=8"></script><script src="js/phys.js?v=8"></script><script src="js/relay.js?v=8"></script><script src="js/net.js?v=8"></script><script src="js/game.js?v=8"></script><script src="js/touch.js?v=8"></script><script src="js/player.js?v=8"></script><script src="js/bots.js?v=8"></script><script src="js/ui.js?v=8"></script><script src="js/main.js?v=8"></script>
 </body>
 </html>

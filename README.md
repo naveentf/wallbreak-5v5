@@ -32,6 +32,8 @@ The host decides rounds, damage and breakage. Each player's own browser reports 
 | `js/net.js` | Online rooms |
 | `js/relay.js` | Backup route for rooms, through a free public MQTT service, encrypted with a key made from the room code |
 | `js/engine.js`, `js/tex.js`, `js/models.js` | Drawing, textures, models and sound |
+| `js/storm.js` | Rain, snow, wet ground, fires, street lamps and lightning. Switch it off in Settings, Weather |
+| `js/phys.js` | Rubble, falling bodies, dropped guns, spent cartridges and blast push. `test/phys.js` checks it |
 | `js/post.js` | Contact shadows, glow, colour and sharpening |
 | `assets/`, `tools/` | Photo surfaces, skies and guns, and the scripts that build them |
 | `js/ui.js`, `js/main.js` | Menus, display and the frame loop |

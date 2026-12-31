@@ -65,7 +65,7 @@ def hdr(p):
                 if c > 128: o[y, x:x + c - 128, ch] = d[k]; k += 1; x += c - 128
                 else: o[y, x:x + c, ch] = d[k:k + c]; k += c; x += c
     e = o[..., 3].astype(np.float32); return o[..., :3] * np.exp2(e - 136)[..., None]
-for k, n in {'day': 'sunflowers_puresky', 'dusk': 'kloppenheim_06_puresky', 'mountain': 'kloofendal_38d_partly_cloudy_puresky'}.items():
+for k, n in {'day': 'sunflowers_puresky', 'dusk': 'kloppenheim_06_puresky', 'mountain': 'kloofendal_38d_partly_cloudy_puresky', 'storm': 'overcast_soil_puresky'}.items():
     p = f'{CACHE}/{n}.hdr'
     if not os.path.exists(p): urllib.request.urlretrieve(f'{RAW}polyhaven-hdris-pure-skies/main/{n}/{n}_2k.hdr', p)
     a = hdr(p); lum = a.mean(-1); y, x = np.unravel_index(np.argmax(lum), lum.shape); top = a[:a.shape[0] // 2 + 16]; ex = .55 / np.median(top.mean(-1)); top = np.minimum(top * ex, 4)
