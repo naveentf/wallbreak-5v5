@@ -4,15 +4,15 @@ function sign(world, tex, x, y, z, w, h, ry = 0, glow = .25) { const m = new THR
 const turned = l => l.concat(l.map(([n, x, z, f, d, o]) => [n, 30 - x, 26 - z, f, (d + 2) % 4, o])); // the border map is the same from both ends
 const MAPS = {
   parliament: {
-    title: 'Parliament', place: 'New Delhi', seed: 11, bw: 24, bh: 24, margin: 12, ground: [L.grass, 0xe8e0c0], extStyle: [L.stone, 0xffe6c4], roof: [L.concrete, 0xe8d4b0], trim: 0x6b4426, parapet: false, voidRoom: 'CH',
+    title: 'Grand Rotunda', place: 'Old city hall', seed: 11, bw: 24, bh: 24, margin: 12, ground: [L.grass, 0xe8e0c0], extStyle: [L.stone, 0xffe6c4], roof: [L.concrete, 0xe8d4b0], trim: 0x6b4426, parapet: false, voidRoom: 'CH',
     sky: { img: 'day', sunU: .6001, top: 0x3f83c4, mid: 0xb8d4e4, low: 0xf4e4c4, sun: 0xfff0d4, sunI: 2.6, dir: [-.55, .72, .42], amb: [.62, .68, .78], fog: 0xd8dcd4, fogD: .0045 },
     cover: (x, z) => Math.hypot(x - 24 * C, z - 24 * C) < 17.9 ? 6.3 : 0, lampPosts: [[6, -4, 1], [18, -4, 1], [28, 7, 2], [27, 18, 2], [6, 28, 3], [18, 28, 3], [-4, 7, 0], [-4, 18, 0]],
     mask: (x, z) => Math.hypot(x + .5 - 12, z + .5 - 12) < 12.1,
     rooms: [
       [0, 'NW', 'Committee Room', 0, 0, 7, 7, 'office'], [0, 'NE', 'Press Room', 17, 0, 7, 7, 'studio'], [0, 'SW', 'Records Room', 0, 17, 7, 7, 'store'], [0, 'SE', 'Security Office', 17, 17, 7, 7, 'server'],
-      [0, 'NF', 'North Foyer', 7, 0, 10, 8, 'gallery'], [0, 'LB', 'Library', 7, 16, 10, 8, 'library'], [0, 'LH', 'Green Chamber', 0, 7, 8, 10, 'green'], [0, 'UH', 'Red Chamber', 16, 7, 8, 10, 'red'], [0, 'CH', 'Central Hall', 8, 8, 8, 8, 'hall'],
+      [0, 'NF', 'North Foyer', 7, 0, 10, 8, 'gallery'], [0, 'LB', 'Library', 7, 16, 10, 8, 'library'], [0, 'LH', 'West Chamber', 0, 7, 8, 10, 'green'], [0, 'UH', 'East Chamber', 16, 7, 8, 10, 'red'], [0, 'CH', 'Central Hall', 8, 8, 8, 8, 'hall'],
       [1, 'NW', 'Archive', 0, 0, 7, 7, 'store'], [1, 'NE', 'Translators', 17, 0, 7, 7, 'studio'], [1, 'SW', 'Canteen', 0, 17, 7, 7, 'canteen'], [1, 'SE', 'Server Room', 17, 17, 7, 7, 'server'],
-      [1, 'NG', 'North Gallery', 7, 0, 10, 7, 'gallery'], [1, 'SG', 'South Gallery', 7, 17, 10, 7, 'gallery'], [1, 'CO', "Chair's Office", 0, 7, 7, 5, 'chief'], [1, 'ML', 'Members Lounge', 0, 12, 7, 5, 'library'], [1, 'CR', 'Cabinet Room', 17, 7, 7, 5, 'meeting'], [1, 'BS', 'Broadcast Studio', 17, 12, 7, 5, 'studio'], [1, 'GR', 'Hall Balcony', 7, 7, 10, 10, 'gallery'],
+      [1, 'NG', 'North Gallery', 7, 0, 10, 7, 'gallery'], [1, 'SG', 'South Gallery', 7, 17, 10, 7, 'gallery'], [1, 'CO', "Chair's Office", 0, 7, 7, 5, 'chief'], [1, 'ML', 'Lounge', 0, 12, 7, 5, 'library'], [1, 'CR', 'Meeting Room', 17, 7, 7, 5, 'meeting'], [1, 'BS', 'Broadcast Studio', 17, 12, 7, 5, 'studio'], [1, 'GR', 'Hall Balcony', 7, 7, 10, 10, 'gallery'],
     ],
     voids: [{ x: 8, z: 8, w: 8, h: 8 }],
     stairs: [{ x: 8, z: 2, w: 2, h: 5, dir: 3, open: true }, { x: 14, z: 17, w: 2, h: 5, dir: 2, open: true }],
@@ -20,7 +20,7 @@ const MAPS = {
     doors: [[0, 'NF', 'CH', .5, 2], [0, 'LB', 'CH', .4, 2], [0, 'LH', 'CH', .5, 2], [0, 'UH', 'CH', .5, 2], [0, 'NW', 'NF', .6], [0, 'NE', 'NF', .6], [0, 'SW', 'LB', .4], [0, 'SE', 'LB', .4], [0, 'NW', 'LH', .6], [0, 'NE', 'UH', .4], [0, 'SW', 'LH', .6], [0, 'SE', 'UH', .4],
     [1, 'NG', 'GR', .8, 2], [1, 'SG', 'GR', .2, 2], [1, 'CO', 'GR', .5], [1, 'ML', 'GR', .5], [1, 'CR', 'GR', .5], [1, 'BS', 'GR', .5], [1, 'NW', 'NG', .6], [1, 'NE', 'NG', .6], [1, 'SW', 'SG', .4], [1, 'SE', 'SG', .4], [1, 'CO', 'ML', .4], [1, 'CR', 'BS', .6], [1, 'NW', 'CO', .5], [1, 'SE', 'BS', .5]],
     ext: [[0, 'NF', 'N', .5, 2], [0, 'LB', 'S', .4, 2], [0, 'LH', 'W', .5, 2], [0, 'UH', 'E', .5, 2]],
-    sites: [{ name: 'Green Chamber and Committee Room', f: 0, rooms: ['LH', 'NW'] }, { name: 'Cabinet Room and Broadcast Studio', f: 1, rooms: ['CR', 'BS'] }, { name: 'Library and Records Room', f: 0, rooms: ['LB', 'SW'] }],
+    sites: [{ name: 'West Chamber and Committee Room', f: 0, rooms: ['LH', 'NW'] }, { name: 'Meeting Room and Broadcast Studio', f: 1, rooms: ['CR', 'BS'] }, { name: 'Library and Records Room', f: 0, rooms: ['LB', 'SW'] }],
     point: { name: 'Central Hall', x: 8, z: 8, w: 8, h: 8 }, bases: [{ x: 12, z: -8, yaw: Math.PI }, { x: 12, z: 32, yaw: 0 }],
     spawns: [{ name: 'North gate', x: 12, z: -9, yaw: Math.PI }, { name: 'East lawn', x: 32, z: 12, yaw: Math.PI / 2 }, { name: 'South drive', x: 12, z: 32, yaw: 0 }],
     items: [
@@ -49,7 +49,7 @@ const MAPS = {
     }
   },
   station: {
-    title: 'Coimbatore Junction', place: 'Coimbatore', seed: 23, bw: 28, bh: 22, margin: 11, ground: [L.asphalt, 0xd8d0c8], extStyle: [L.plaster, 0xf4e6c4], roof: [L.concrete, 0xd8d0c0], trim: 0x7a3228, parapet: true, voidRoom: 'TH',
+    title: 'Eastgate Junction', place: 'Railway station', seed: 23, bw: 28, bh: 22, margin: 11, ground: [L.asphalt, 0xd8d0c8], extStyle: [L.plaster, 0xf4e6c4], roof: [L.concrete, 0xd8d0c0], trim: 0x7a3228, parapet: true, voidRoom: 'TH',
     sky: { img: 'dusk', sunU: .6128, top: 0x4a7fae, mid: 0xe8c79a, low: 0xf6b878, sun: 0xffd09a, sunI: 2.4, dir: [.62, .42, .5], amb: [.6, .56, .56], fog: 0xe4c8a4, fogD: .006 },
     lampPosts: [[4, 24, 1], [20, 24, 1], [13, 28, 3], [-3, 10, 0], [31, 12, 2], [10, -3, 1], [24, -3, 1]],
     rooms: [
@@ -64,7 +64,7 @@ const MAPS = {
     ext: [[0, 'TH', 'S', .5, 2], [0, 'RO', 'E', .5], [0, 'PO', 'W', .9], [0, 'TR', 'S', .3], [0, 'TR', 'S', .95], [0, 'TR', 'N', .3], [0, 'TR', 'N', .95]],
     sites: [{ name: 'Control Room and Signal Equipment', f: 1, rooms: ['CR', 'SG'] }, { name: 'Reservation Office and Refreshments', f: 0, rooms: ['RO', 'RF'] }, { name: 'Waiting Hall and Cloak Room', f: 0, rooms: ['WR', 'CL'] }],
     point: { name: 'Ticket Hall', x: 10, z: 12, w: 8, h: 10 }, bases: [{ x: -7, z: 11, yaw: -Math.PI / 2 }, { x: 35, z: 11, yaw: Math.PI / 2 }],
-    spawns: [{ name: 'State Bank Road', x: 14, z: 30, yaw: 0 }, { name: 'Goods yard', x: -7, z: 10, yaw: -Math.PI / 2 }, { name: 'North tracks', x: 22, z: -7, yaw: Math.PI }],
+    spawns: [{ name: 'Station Road', x: 14, z: 30, yaw: 0 }, { name: 'Goods yard', x: -7, z: 10, yaw: -Math.PI / 2 }, { name: 'North tracks', x: 22, z: -7, yaw: Math.PI }],
     items: [
       ['auto', 6, 26, 0, 1], ['auto', 9, 28, 0, 1], ['auto', 21, 27, 0, 3], ['auto', 23.5, 29, 0, 3], ['car', 3, 29, 0, 3, { hex: 0x4a4644, fire: 1.1 }], ['car', 27, 25, 0, 0, { hex: 0x7a2a26, lights: 1 }], ['barrier', 11, 26, 0, 0], ['barrier', 17, 26, 0, 0], ['kiosk', 5, 9, 0, 0], ['kiosk', 23, 9, 0, 0], ['trolley', 9, 9.5, 0, 0], ['trolley', 19, 10, 0, 0], ['trolley', 18, .8, 0, 0], ['kiosk', 23, .3, 0, 0],
       ['crate', -4, 14, 0, 0], ['crate', -5, 15, 0, 0], ['barrier', -4, 5, 0, 1], ['crate', 31, 14, 0, 0], ['auto', 31, 8, 0, 0, { fire: .8 }], ['trolley', 30, 18, 0, 1], ['crate', 20, -4, 0, 0], ['barrier', 14, -5, 0, 0], ['crate', 6, -4, 0, 0],
@@ -83,9 +83,9 @@ const MAPS = {
       const zf = X(22) + .16; b.box(X(0), 3, zf, X(28), 3.3, zf + .06, L.plain, MAROON); b.box(X(0), 6.3, zf, X(28), 6.6, zf + .08, L.plain, MAROON); for (const x of [0, 4, 10, 18, 23, 28]) b.box(X(x) - .18, 0, zf, X(x) + .18, 7, zf + .1, L.plaster, 0xfff4dc);
       for (const x of [10.4, 17.6]) for (const z of [24.2]) { b.box(X(x) - .22, 0, X(z) - .22, X(x) + .22, 3.1, X(z) + .22, L.plaster, 0xfff4dc); w.addBox(X(x) - .22, 0, X(z) - .22, X(x) + .22, 3.1, X(z) + .22, { kind: 'static', layer: L.plaster }); } b.box(X(10), 3.1, zf, X(18), 3.4, X(24.5), L.plaster, 0xf4e6c4); b.box(X(10) - .03, 3.16, zf, X(18) + .03, 3.34, X(24.5) + .03, L.plain, MAROON); w.addBox(X(10), 3.1, zf, X(18), 3.4, X(24.5), { kind: 'static', layer: L.plaster }); for (let i = 10; i < 18; i++) for (let k = 22; k < 25; k++)w.canopy[w.idx(i + M, k + M)] = 1;
       b.box(X(12.2), 6.5, X(20.5), X(15.8), 9.6, X(22) + .05, L.plaster, 0xf4e6c4); b.box(X(12.1), 9.6, X(20.4), X(15.9), 9.85, X(22) + .12, L.plain, MAROON); b.geo(new THREE.CylinderGeometry(.85, .85, .06, 28), new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(X(14), 8.2, X(22) + .08), L.plain, 0xffffff, .3); b.box(X(14) - .03, 8.2, X(22) + .11, X(14) + .03, 8.85, X(22) + .13, L.plain, 0x181818); b.box(X(14), 8.17, X(22) + .11, X(14) + .45, 8.23, X(22) + .13, L.plain, 0x181818);
-      const nm = signTex(['கோயம்புத்தூர் சந்திப்பு', 'कोयंबत्तूर जंक्शन', 'COIMBATORE JUNCTION'], '#f5c518', '#111', 1024, 400, '#111'); sign(w, nm, X(14), 4.35, X(24.5) + .06, 6.4, 1.7); b.box(X(14) - 3.25, 3.42, X(24.5) - .06, X(14) + 3.25, 5.25, X(24.5) + .04, L.plain, 0x181818);
-      const pl = signTex(['கோயம்புத்தூர்', 'कोयंबत्तूर', 'COIMBATORE JN'], '#f5c518', '#111', 700, 420, '#111'); for (const [x, z] of [[1.6, 9.2], [26.4, 9.2], [1.6, 1.4]]) { sign(w, pl, X(x), 1.75, X(z), 1.9, 1.15, Math.PI / 2 * (x < 10 ? 1 : -1)); for (const s of [-.8, .8]) b.cyl(X(x), 0, 2.4, X(z) + s, .04, .04, L.plain, 0x3a3a3a, 6); }
-      const p1 = signTex(['1', 'PLATFORM'], '#1c4f8a', '#fff', 256, 256); sign(w, p1, X(14), 2.55, X(9), .8, .8, 0, .6); sign(w, signTex(['TICKETS  •  டிக்கெட்'], '#7a1f1a', '#ffe8b8', 800, 130), X(14), 2.65, X(17), 2.6, .42, 0, .7);
+      const nm = signTex(['EASTGATE', 'JUNCTION'], '#f5c518', '#111', 1024, 400, '#111'); sign(w, nm, X(14), 4.35, X(24.5) + .06, 6.4, 1.7); b.box(X(14) - 3.25, 3.42, X(24.5) - .06, X(14) + 3.25, 5.25, X(24.5) + .04, L.plain, 0x181818);
+      const pl = signTex(['EASTGATE', 'JUNCTION'], '#f5c518', '#111', 700, 420, '#111'); for (const [x, z] of [[1.6, 9.2], [26.4, 9.2], [1.6, 1.4]]) { sign(w, pl, X(x), 1.75, X(z), 1.9, 1.15, Math.PI / 2 * (x < 10 ? 1 : -1)); for (const s of [-.8, .8]) b.cyl(X(x), 0, 2.4, X(z) + s, .04, .04, L.plain, 0x3a3a3a, 6); }
+      const p1 = signTex(['1', 'PLATFORM'], '#1c4f8a', '#fff', 256, 256); sign(w, p1, X(14), 2.55, X(9), .8, .8, 0, .6); sign(w, signTex(['TICKETS'], '#7a1f1a', '#ffe8b8', 800, 130), X(14), 2.65, X(17), 2.6, .42, 0, .7);
       boundary(b, W, H, L.brick, 0xe8c0a0, 1.7); const cs = [0xe8d0b0, 0xc8d4d0, 0xe0b8a0, 0xd8d8c0, 0xb8c8d8]; for (let i = 0; i < 24; i++) { const t = i / 24 * TAU, r = 58 + w.R() * 18, x = W / 2 + Math.cos(t) * r * 1.1, z = H / 2 + Math.sin(t) * r, h = 7 + w.R() * 13, q = 6 + w.R() * 5; b.box(x - q, 0, z - q, x + q, h, z + q, L.facade, cs[i % 5]); }
       for (let i = 0; i < 7; i++) b.cyl(-150 + i * 50, 0, 26 + w.R() * 22, -150, 48, 3, L.grass, 0x8a9aa0, 7); // the Western Ghats beyond the city
     }
